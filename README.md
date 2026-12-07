@@ -2,12 +2,6 @@
 
 ### Agentic AI Franchise Management System with Performance Monitoring Assistance
 
-\<p align="center">   \<b>Infosys Springboard Virtual Internship 7.0 | Batch 4 | Franchise Track\</b> \</p>
-
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.11-blue?logo=python](https://img.shields.io/badge/Python-3.11-blue?logo=python)" />   \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)" />   \<img src="[https://img.shields.io/badge/Docker-Deployment-2496ED?logo=docker](https://img.shields.io/badge/Docker-Deployment-2496ED?logo=docker)" />   \<img src="[https://img.shields.io/badge/LangGraph-Agentic%20AI-orange](https://img.shields.io/badge/LangGraph-Agentic%20AI-orange)" />   \<img src="[https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite)" />   \<img src="[https://img.shields.io/badge/AI-Copilot-purple](https://img.shields.io/badge/AI-Copilot-purple)" /> \</p>
-
-\<p align="center">   \<b>Transforming Franchise Operations with Agentic AI, Intelligent Automation and Real-Time Business Insights.\</b> \</p>
-
 ---
 
 ## 📌 About the Project
@@ -664,18 +658,16 @@ git status
 Ensure `.gitignore` and `.dockerignore` exclude sensitive and unnecessary files.
 
 ---
-
 ## 👥 Team Contributions
 
 **Infosys Springboard Virtual Internship 7.0 – Batch 4**
 
-| Team Member    | Role / Focus                                   | Contribution                                                                                                                             |
-| -------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Aadi Akshay      | RAG Sources, Docker Deployment & Documentation | Organized RAG source coverage, Docker packaging, CUDA/GPU deployment, persistent storage, Admin safeguards and deployment documentation. |
-| Pullaiahgari Lahari         | AI Copilot                                     | Worked on Copilot tuning and answer behaviour.                                                                                           |
-| Shruti       | Agent Simulation & Integration                 | Improved agent simulations and integrated Milestone 2 work into the combined application.                                                |
-| palak      | Copilot Teaching, Domain Q&A, UI Enhancement & Presentation                | Prepared and taught 200+ previously unanswered
-Contributed to UI enhancements and presentation. questions to improve Copilot knowledge coverage.                                          |
+| Team Member | Role / Focus | Contribution |
+|---|---|---|
+| **Aadi Akshay** | RAG Sources, Docker Deployment & Documentation | Organized RAG source coverage, implemented Docker packaging, CUDA/GPU deployment, persistent storage, Admin safeguards and deployment documentation. |
+| **Pullaiahgari Lahari** | AI Copilot | Worked on AI Copilot tuning, response optimization and answer behaviour. |
+| **Palak** | Copilot Teaching, Domain Q&A, UI Enhancement & Presentation | Prepared and taught 200+ previously unanswered domain-specific questions, contributed to UI enhancements and presentation. |
+| **Shruti** | Agent Simulation & Integration | Improved agent simulations and integrated Milestone 2 work into the combined application. |
 
 ### 🎓 Project Mentor
 
@@ -685,34 +677,12 @@ Infosys Springboard Virtual Internship 7.0
 
 ---
 
-## 🚀 Future Enhancements
+<div align="center">
 
-Potential future improvements include:
+## 💙 FranchiseOps AI
 
-- Advanced predictive analytics for franchise performance.
-- More intelligent agent collaboration.
-- Enhanced multilingual Copilot capabilities.
-- Improved real-time anomaly detection.
-- Expanded business intelligence dashboards.
-- Automated report generation.
-- Scalable deployment for larger franchise networks.
+**Built as part of Infosys Springboard Internship 7.0**
 
----
+*Transforming franchise operations through secure access, intelligent automation and data-driven insights.*
 
-## 🏁 Project Outcome
-
-FranchiseOps AI brings together **Agentic AI, multi-agent orchestration, Retrieval-Augmented Generation, intelligent business analytics and Docker-based deployment** into a unified franchise management platform.
-
-Through Milestone 4, the project advances toward a more reliable and reproducible application with persistent storage, GPU-enabled AI workloads, improved Copilot answering capabilities, expanded domain knowledge and stronger administrative security.
-
-The integration of seven specialized agents and an intelligent Copilot demonstrates how AI can support operational efficiency, business monitoring and data-driven decision-making in franchise management.
-
----
-
-\<p align="center">
-&#x20; \<b>Built with dedication as part of Infosys Springboard Virtual Internship 7.0 – Batch 4.\</b>
-\</p>
-
-\<p align="center">
-&#x20; ⭐ If you find this project interesting, consider giving the repository a star!
-\</p>
+</div>
