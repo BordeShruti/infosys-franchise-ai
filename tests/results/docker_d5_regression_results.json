@@ -1,0 +1,199 @@
+{
+  "total": 32,
+  "passed": 32,
+  "failed": 0,
+  "checks": [
+    {
+      "area": "RBAC",
+      "test": "Franchise Owner denied /api/page/admin",
+      "status": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "area": "RBAC",
+      "test": "Franchise Owner allowed /api/detail/OUT-007",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "area": "RBAC",
+      "test": "Demo Staff allowed assigned /api/detail/OUT-003",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "area": "RBAC",
+      "test": "Demo Staff blocked cross-outlet /api/detail/OUT-007",
+      "status": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "area": "RBAC",
+      "test": "Unassigned Staff fail-closed on /api/detail/OUT-003",
+      "status": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "area": "RBAC",
+      "test": "Unassigned Staff fail-closed on Copilot data query",
+      "status": "PASS",
+      "detail": "route=denied"
+    },
+    {
+      "area": "Salary Masking",
+      "test": "Store Manager blocked on 'What is the average salary?'",
+      "status": "PASS",
+      "detail": "route=denied, sql=False"
+    },
+    {
+      "area": "Salary Masking",
+      "test": "Store Manager blocked on payroll/max salary",
+      "status": "PASS",
+      "detail": "sql=False"
+    },
+    {
+      "area": "Salary Masking",
+      "test": "Staff blocked on 'What is the average salary?'",
+      "status": "PASS",
+      "detail": "route=denied, sql=False"
+    },
+    {
+      "area": "Salary Masking",
+      "test": "Staff blocked on payroll/max salary",
+      "status": "PASS",
+      "detail": "sql=False"
+    },
+    {
+      "area": "Salary Masking",
+      "test": "Store Manager /api/export/staff.csv drops salary/age/name",
+      "status": "PASS",
+      "detail": "headers=['staff_id', 'outlet_id', 'role', 'overtime_hrs', 'job_satisfaction', 'tenure_years', 'work_life_balance', 'predicted_attrition_prob']"
+    },
+    {
+      "area": "Salary Masking",
+      "test": "Staff denied /api/export/staff.csv (HTTP 403)",
+      "status": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "area": "Cache Isolation",
+      "test": "Admin salary result never served to Store Manager cache",
+      "status": "PASS",
+      "detail": "admin_has=True, manager_has=False"
+    },
+    {
+      "area": "SQL Mapping",
+      "test": "Franchise profit margin maps to outlets formula",
+      "status": "PASS",
+      "detail": "SELECT outlet_id, outlet_name, location, tier, revenue, customer_satisfaction, staff_headcount, operating_costs, ROUND(r"
+    },
+    {
+      "area": "SQL Mapping",
+      "test": "Failed audits query excludes Warning unless asked",
+      "status": "PASS",
+      "detail": "SELECT audit_id, outlet_id, audit_date, score, violations, category, status FROM audits WHERE status IN ('Fail', 'Action"
+    },
+    {
+      "area": "SQL Mapping",
+      "test": "Explicit warning audit query includes Warning",
+      "status": "PASS",
+      "detail": "SELECT audit_id, outlet_id, audit_date, score, violations, category, status FROM audits WHERE status IN ('Fail', 'Action"
+    },
+    {
+      "area": "Out-of-Domain",
+      "test": "Honest refusal: 'What is the Infosys stock price?'",
+      "status": "PASS",
+      "detail": "route=unanswered, sql=False"
+    },
+    {
+      "area": "Out-of-Domain",
+      "test": "Honest refusal: 'Who won yesterday's IPL match?'",
+      "status": "PASS",
+      "detail": "route=unanswered, sql=False"
+    },
+    {
+      "area": "Out-of-Domain",
+      "test": "Honest refusal: 'What is the current share price?'",
+      "status": "PASS",
+      "detail": "route=unanswered, sql=False"
+    },
+    {
+      "area": "Out-of-Domain",
+      "test": "Legitimate finance/marketing query not blocked",
+      "status": "PASS",
+      "detail": "route=exact"
+    },
+    {
+      "area": "Policy vs SQL",
+      "test": "Policy query -> knowledge: 'What is safety stock?'",
+      "status": "PASS",
+      "detail": "route=knowledge, cites=1"
+    },
+    {
+      "area": "Policy vs SQL",
+      "test": "Policy query -> knowledge: 'When should I reorder inventory?'",
+      "status": "PASS",
+      "detail": "route=knowledge, cites=1"
+    },
+    {
+      "area": "Policy vs SQL",
+      "test": "Live data query -> exact: 'Which outlets are below safety stock?'",
+      "status": "PASS",
+      "detail": "route=exact"
+    },
+    {
+      "area": "Policy vs SQL",
+      "test": "Live data query -> exact: 'Which products need reordering right now?'",
+      "status": "PASS",
+      "detail": "route=exact"
+    },
+    {
+      "area": "Follow-up",
+      "test": "Show its staff -> OUT-007 staff",
+      "status": "PASS",
+      "detail": "SELECT staff_id, name, role, outlet_id, salary, overtime_hrs, predicted_attrition_prob FROM staff WH"
+    },
+    {
+      "area": "Follow-up",
+      "test": "Why is it flagged -> explains OUT-007",
+      "status": "PASS",
+      "detail": "**OUT-007** (Franchise Outlet 007, Coimbatore) is not flagged right now; here is its status:\n- Healt"
+    },
+    {
+      "area": "Follow-up",
+      "test": "What about Hyderabad after Top 5 outlets -> Hyderabad outlets",
+      "status": "PASS",
+      "detail": "SELECT outlet_id, outlet_name, location, tier, revenue, customer_satisfaction, staff_headcount FROM "
+    },
+    {
+      "area": "Follow-up",
+      "test": "Ambiguous pronoun prompts clarification instead of arbitrary guess",
+      "status": "PASS",
+      "detail": "Multiple entities were referenced in the previous result (OUT-007, OUT-010). Please specify which ou"
+    },
+    {
+      "area": "Follow-up",
+      "test": "Same session ID isolated per user (Owner does not inherit Admin entity)",
+      "status": "PASS",
+      "detail": "Please specify which outlet or entity ID (for example OUT-007) you want me to look up."
+    },
+    {
+      "area": "Typos & Synonyms",
+      "test": "Fixes turnovr/empoyee/staf while keeping OUT-007 intact",
+      "status": "PASS",
+      "detail": "notes=['Spelling: turnovr -> turnover, empoyee -> employee, staf -> staff']"
+    },
+    {
+      "area": "RAG Citations",
+      "test": "Policy answer cites match SSE cites with zero live-review noise",
+      "status": "PASS",
+      "detail": "text_cites={1}, sse_cites={1}, live_noise=False"
+    },
+    {
+      "area": "RAG Citations",
+      "test": "Missing KB topic returns safe refusal",
+      "status": "PASS",
+      "detail": "route=unanswered"
+    }
+  ]
+}

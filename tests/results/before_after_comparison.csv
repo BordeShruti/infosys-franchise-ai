@@ -1,0 +1,17 @@
+﻿metric,baseline_m3,post_optimization_part47,final_post_dataset_part48,notes
+Taught questions in DB,60,60,233,Part 4.8 expanded (+173 validated new)
+Total benchmark cases,20,20,20,Fixed 20 held-out cases
+Executed benchmark cases,19,19,19,B-16 blocked offline (NLLB failed)
+Blocked benchmark cases,1,1,1,B-16 Hindi requires offline NLLB weights
+Correct in-scope answers,13,18,18,+5 vs Baseline
+Incorrect answers,6,0,0,Eliminated all incorrect/hallucinated answers
+Appropriate unknown-question refusals,0,1,1,B-18 honest refusal preserved
+In-scope answer rate (%),68.4,94.7,94.7,+26.3 pp vs Baseline (18/19)
+Overall benchmark pass rate (%),65.0,95.0,95.0,+30.0 pp vs Baseline (19/20 pass/refusal)
+Intent routing accuracy (%),85.0,100.0,100.0,+15.0 pp vs Baseline (20/20 routes)
+Average response time (ms),147.1,125.5,79.5,Improved from 147.1 ms to 79.5 ms
+P50 response time (ms),78.8,61.9,76.9,
+P95 response time (ms),226.1,180.9,158.2,
+Security & RBAC checks passed,9/13,13/13,13/13,13/13 maintained with expanded dataset
+Regression suite passed,Not applicable,32/32,32/32,Zero regressions with 233 taught Q&As
+Expanded Teach Verification passed,Not applicable,Not applicable,48/48 (100.0%),"Import, dup-guard, UI KPI, 27 categories, rephrase, KW, M3, negative/RBAC"

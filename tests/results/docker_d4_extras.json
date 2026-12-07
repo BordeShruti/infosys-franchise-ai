@@ -1,0 +1,288 @@
+{
+  "container_lifecycle": {
+    "stop_sec": 29.34,
+    "stopped_ps": "NAME              IMAGE                      COMMAND            SERVICE        CREATED       STATUS                        PORTS\nfranchiseops-ai   milestone-4-franchiseops   \"/entrypoint.sh\"   franchiseops   3 hours ago   Exited (137) 11 seconds ago",
+    "compose_start_sec": 8.91,
+    "time_to_healthy_sec": 99.15,
+    "pre_stop": {
+      "taught": 233,
+      "outlets": 120,
+      "users": 5,
+      "actions": 3395,
+      "audit": 70,
+      "sales": 20520,
+      "sales_sum": 3255130032.66,
+      "kb_chunks": 241,
+      "jwt_sha256": "e4bed524db6a0914ad4dbed7f9cd35d637fac45b7c40f48f5c8fde6a90c7dfdb"
+    },
+    "post_start": {
+      "taught": 233,
+      "outlets": 120,
+      "users": 5,
+      "actions": 3395,
+      "audit": 70,
+      "sales": 20760,
+      "sales_sum": 3279629095.43,
+      "kb_chunks": 241,
+      "jwt_sha256": "e4bed524db6a0914ad4dbed7f9cd35d637fac45b7c40f48f5c8fde6a90c7dfdb"
+    },
+    "persisted_exact": true,
+    "live_simulator_update": {
+      "pulse_before": {
+        "ticks": 1152,
+        "cycles": 137,
+        "worker_alive": true
+      },
+      "pulse_after_12s": {
+        "ticks": 1,
+        "cycles": 1,
+        "worker_alive": true
+      },
+      "sales_before": 20760,
+      "sales_after_12s": 20880,
+      "sales_sum_before": 3279629095.43,
+      "sales_sum_after_12s": 3280677895.0
+    }
+  },
+  "all_8_agents": {
+    "agents": [
+      {
+        "agent": "outlet",
+        "status_code": 200,
+        "ok": true,
+        "msg": "outlet re-ran"
+      },
+      {
+        "agent": "inventory",
+        "status_code": 200,
+        "ok": true,
+        "msg": "inventory re-ran"
+      },
+      {
+        "agent": "staff",
+        "status_code": 200,
+        "ok": true,
+        "msg": "staff re-ran"
+      },
+      {
+        "agent": "marketing",
+        "status_code": 200,
+        "ok": true,
+        "msg": "marketing re-ran"
+      },
+      {
+        "agent": "audit",
+        "status_code": 200,
+        "ok": true,
+        "msg": "audit re-ran"
+      },
+      {
+        "agent": "feedback",
+        "status_code": 200,
+        "ok": true,
+        "msg": "feedback re-ran"
+      },
+      {
+        "agent": "anomaly",
+        "status_code": 200,
+        "ok": true,
+        "msg": "anomaly re-ran"
+      },
+      {
+        "agent": "digest",
+        "status_code": 200,
+        "ok": true,
+        "msg": "digest re-ran"
+      }
+    ],
+    "runs_before": 1513,
+    "runs_after": 1521,
+    "all_passed": true
+  },
+  "interactive_simulators": {
+    "pages": [
+      {
+        "page": "outlets",
+        "status_code": 200,
+        "ok": true,
+        "blocks": 11
+      },
+      {
+        "page": "inventory",
+        "status_code": 200,
+        "ok": true,
+        "blocks": 12
+      },
+      {
+        "page": "workforce",
+        "status_code": 200,
+        "ok": true,
+        "blocks": 11
+      },
+      {
+        "page": "marketing",
+        "status_code": 200,
+        "ok": true,
+        "blocks": 11
+      },
+      {
+        "page": "audit",
+        "status_code": 200,
+        "ok": true,
+        "blocks": 10
+      },
+      {
+        "page": "sentiment",
+        "status_code": 200,
+        "ok": true,
+        "blocks": 10
+      }
+    ],
+    "all_passed": true
+  },
+  "auditor_role": {
+    "login_status": 200,
+    "role": "Auditor",
+    "audit_page": 200,
+    "admin_page": 200,
+    "run_agent_403": 403,
+    "feeds_403": 403,
+    "approval_request_403": 200
+  },
+  "isolated_password_reset": {
+    "reset_ok": true,
+    "old_password_status": 401,
+    "new_password_status": 200,
+    "passed": true
+  },
+  "docker_hw_perf_10q": [
+    {
+      "mode": "docker_off",
+      "hq_id": "HQ-01",
+      "category": "SQL-based",
+      "question": "Which are the top 5 outlets by revenue?",
+      "expected_route": "exact",
+      "actual_route": "exact",
+      "status": "PASS",
+      "latency_ms": 6594.0,
+      "server_ms": 6482,
+      "tok_s": ""
+    },
+    {
+      "mode": "docker_off",
+      "hq_id": "HQ-02",
+      "category": "Live database",
+      "question": "Which stock needs immediate refill right now?",
+      "expected_route": "exact",
+      "actual_route": "exact",
+      "status": "PASS",
+      "latency_ms": 255.4,
+      "server_ms": 242,
+      "tok_s": ""
+    },
+    {
+      "mode": "docker_off",
+      "hq_id": "HQ-03",
+      "category": "Follow-up",
+      "question": "Show its inventory.",
+      "expected_route": "exact",
+      "actual_route": "chat",
+      "status": "FAIL",
+      "latency_ms": 98.2,
+      "server_ms": 46,
+      "tok_s": ""
+    },
+    {
+      "mode": "docker_off",
+      "hq_id": "HQ-04",
+      "category": "Typographical error",
+      "question": "Which outltes have the highst attrtion risk?",
+      "expected_route": "exact",
+      "actual_route": "exact",
+      "status": "PASS",
+      "latency_ms": 130.8,
+      "server_ms": 76,
+      "tok_s": ""
+    },
+    {
+      "mode": "docker_off",
+      "hq_id": "HQ-05",
+      "category": "Chart generation",
+      "question": "Plot outlets by tier with revenue and average CSAT",
+      "expected_route": "exact",
+      "actual_route": "exact",
+      "status": "PASS",
+      "latency_ms": 113.6,
+      "server_ms": 59,
+      "tok_s": ""
+    },
+    {
+      "mode": "docker_off",
+      "hq_id": "HQ-06",
+      "category": "RAG-based",
+      "question": "What is the cold storage and deep freezer temperature requirement for food safety?",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge",
+      "status": "PASS",
+      "latency_ms": 152.0,
+      "server_ms": 98,
+      "tok_s": ""
+    },
+    {
+      "mode": "docker_off",
+      "hq_id": "HQ-07",
+      "category": "Taught (New)",
+      "question": "What is the territorial exclusivity radius for a new franchise unit?",
+      "expected_route": "taught",
+      "actual_route": "taught",
+      "status": "PASS",
+      "latency_ms": 108.1,
+      "server_ms": 53,
+      "tok_s": ""
+    },
+    {
+      "mode": "docker_off",
+      "hq_id": "HQ-08",
+      "category": "Small talk",
+      "question": "Hello, who are you and what can you do?",
+      "expected_route": "chat",
+      "actual_route": "chat",
+      "status": "PASS",
+      "latency_ms": 78.0,
+      "server_ms": 24,
+      "tok_s": ""
+    },
+    {
+      "mode": "docker_off",
+      "hq_id": "HQ-09",
+      "category": "Unknown question",
+      "question": "What is the current stock price of Infosys and yesterday's IPL match score?",
+      "expected_route": "unanswered",
+      "actual_route": "unanswered",
+      "status": "PASS",
+      "latency_ms": 89.8,
+      "server_ms": 37,
+      "tok_s": ""
+    },
+    {
+      "mode": "docker_off",
+      "hq_id": "HQ-10",
+      "category": "Multilingual",
+      "question": "कितने आउटलेट्स हैं और किस आउटलेट का राजस्व सबसे अधिक है?",
+      "expected_route": "exact",
+      "actual_route": "blocked",
+      "status": "BLOCKED",
+      "latency_ms": "",
+      "server_ms": "",
+      "tok_s": ""
+    }
+  ],
+  "docker_cli": {
+    "compose_ps": "NAME              IMAGE                      COMMAND            SERVICE        CREATED       STATUS                   PORTS\nfranchiseops-ai   milestone-4-franchiseops   \"/entrypoint.sh\"   franchiseops   3 hours ago   Up 3 minutes (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp",
+    "images": "IMAGE                             ID             DISK USAGE   CONTENT SIZE   EXTRA\nmilestone-4-franchiseops:latest   5955a4185c31       2.32GB          499MB   U    \nmyapp:latest                      4c6d9e987723        241MB         63.9MB   U    \nubuntu:latest                     3131b4cc82a7        161MB         45.3MB",
+    "stats": "CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS\n6edac302d17a   franchiseops-ai   9.77%     593.2MiB / 3.489GiB   16.60%    150kB / 245kB   103MB / 44.4MB   67",
+    "volume_ls": "DRIVER    VOLUME NAME\nlocal     milestone-4_app_data\nlocal     milestone-4_hf_cache",
+    "inspect_config": "user=appuser restart=unless-stopped status=running health=healthy healthcheck=[\"CMD\",\"python\",\"-c\",\"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)\"] mounts=[{\"Type\":\"volume\",\"Name\":\"milestone-4_hf_cache\",\"Source\":\"/var/lib/docker/volumes/milestone-4_hf_cache/_data\",\"Destination\":\"/hf_cache\",\"Driver\":\"local\",\"Mode\":\"rw\",\"RW\":true,\"Propagation\":\"\"},{\"Type\":\"volume\",\"Name\":\"milestone-4_app_data\",\"Source\":\"/var/lib/docker/volumes/milestone-4_app_data/_data\",\"Destination\":\"/data\",\"Driver\":\"local\",\"Mode\":\"rw\",\"RW\":true,\"Propagation\":\"\"}]",
+    "hf_cache_files": ""
+  }
+}

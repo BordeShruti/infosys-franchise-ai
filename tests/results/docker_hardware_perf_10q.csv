@@ -1,0 +1,11 @@
+mode,hq_id,category,question,expected_route,actual_route,status,latency_ms,server_ms,tok_s
+docker_off,HQ-01,SQL-based,Which are the top 5 outlets by revenue?,exact,exact,PASS,1179.9,1072,
+docker_off,HQ-02,Live database,Which stock needs immediate refill right now?,exact,exact,PASS,293.9,274,
+docker_off,HQ-03,Follow-up,Show its inventory.,exact,exact,PASS,145.1,93,
+docker_off,HQ-04,Typographical error,Which outltes have the highst attrtion risk?,exact,exact,PASS,145.6,94,
+docker_off,HQ-05,Chart generation,Plot outlets by tier with revenue and average CSAT,exact,exact,PASS,142.2,87,
+docker_off,HQ-06,RAG-based,What is the cold storage and deep freezer temperature requirement for food safety?,knowledge,knowledge,PASS,131.7,79,
+docker_off,HQ-07,Taught (New),What is the territorial exclusivity radius for a new franchise unit?,taught,taught,PASS,91.8,39,
+docker_off,HQ-08,Small talk,"Hello, who are you and what can you do?",chat,chat,PASS,81.2,32,
+docker_off,HQ-09,Unknown question,What is the current stock price of Infosys and yesterday's IPL match score?,unanswered,unanswered,PASS,81.1,28,
+docker_off,HQ-10,Multilingual,कितने आउटलेट्स हैं और किस आउटलेट का राजस्व सबसे अधिक है?,exact,blocked,BLOCKED,,,

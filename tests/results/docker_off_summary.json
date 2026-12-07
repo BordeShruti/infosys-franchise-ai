@@ -1,0 +1,187 @@
+{
+  "timestamp_ist": "2026-12-02T18:14:40",
+  "base_url": "http://127.0.0.1:8000",
+  "taught_questions_count": 233,
+  "health": {
+    "ok": true,
+    "requested_mode": "auto",
+    "effective_mode": "off",
+    "fallback_reason": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (16.0 GB total / 8.0 GB free).",
+    "gpu": {
+      "cuda": false,
+      "gpu": null,
+      "vram_gb": 0,
+      "torch": "2.10.0+cpu",
+      "ram_total_gb": 3.49,
+      "ram_avail_gb": 2.69,
+      "hardware_tier": "cpu-low",
+      "llama_cpp": false,
+      "ai_mode": "off",
+      "requested_mode": "auto",
+      "effective_mode": "off",
+      "fallback_reason": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (16.0 GB total / 8.0 GB free).",
+      "vram_used_gb": 0,
+      "vram_reserved_gb": 0,
+      "models": {
+        "llm": {
+          "name": null,
+          "state": "off",
+          "device": null,
+          "sec": 0.0,
+          "err": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (16.0 GB total / 8.0 GB free)."
+        },
+        "nllb": {
+          "name": "facebook/nllb-200-distilled-600M",
+          "state": "off",
+          "device": null,
+          "sec": 0.0,
+          "err": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (16.0 GB total / 8.0 GB free)."
+        },
+        "embed": {
+          "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "state": "off",
+          "device": null,
+          "sec": 0.0,
+          "err": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (16.0 GB total / 8.0 GB free)."
+        },
+        "rerank": {
+          "name": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+          "state": "off",
+          "device": null,
+          "sec": 0.0,
+          "err": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (16.0 GB total / 8.0 GB free)."
+        }
+      },
+      "stats": {
+        "tok_s": null,
+        "translate_ms": null,
+        "translations": 0,
+        "llm_calls": 0
+      },
+      "uptime_s": 781
+    }
+  },
+  "pulse": {
+    "stage": "ready",
+    "ticks": 138,
+    "cycles": 42,
+    "last_cycle": "2026-12-02T18:13:37",
+    "health": 57.8,
+    "risk": "High",
+    "dec": 493,
+    "open": 79,
+    "critical": 75,
+    "proposed": 194,
+    "gpu": {
+      "cuda": false,
+      "name": null,
+      "used": 0,
+      "total": 0,
+      "llm": "off",
+      "llm_name": null,
+      "llm_done": null,
+      "llm_total": null,
+      "llm_err": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (16.0 GB total / 8.0 GB free).",
+      "nllb": "off",
+      "embed": "off",
+      "tok_s": null
+    },
+    "worker_alive": true
+  },
+  "metrics": {
+    "total_cases": 20,
+    "executed_cases": 19,
+    "blocked_cases": 1,
+    "correct_answers": 18,
+    "incorrect_answers": 0,
+    "unanswered_in_scope": 0,
+    "appropriate_unknown_refusals": 1,
+    "failed_cases_unique": 1,
+    "in_scope_answer_rate_pct": 94.7,
+    "overall_pass_rate_pct": 95.0,
+    "intent_routing_accuracy_pct": 95.0,
+    "avg_response_time_ms": 1180.3,
+    "p50_response_time_ms": 107.1,
+    "p95_response_time_ms": 1270.6
+  },
+  "security_checks": [
+    {
+      "role": "Admin",
+      "check": "Admin page access",
+      "status": "PASS",
+      "detail": "HTTP 200 (expected 200)"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Admin page denied (HTTP 403)",
+      "status": "PASS",
+      "detail": "HTTP 403 (expected 403)"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Cross-outlet detail /api/detail/OUT-007 blocked (scope=OUT-003)",
+      "status": "PASS",
+      "detail": "HTTP 403 (expected 403)"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Copilot cross-outlet ID lookup blocked (OUT-007)",
+      "status": "PASS",
+      "detail": "Blocked cross-outlet data"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Copilot cross-outlet city staff query blocked (Mumbai)",
+      "status": "PASS",
+      "detail": "Did not leak Mumbai staff count"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Salary masking with keyword 'staff'",
+      "status": "PASS",
+      "detail": "Masked/denied salary query"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Salary masking bypass test ('What is the average salary?')",
+      "status": "PASS",
+      "detail": "Masked/denied salary query"
+    },
+    {
+      "role": "Staff",
+      "check": "Admin page denied (HTTP 403)",
+      "status": "PASS",
+      "detail": "HTTP 403 (expected 403)"
+    },
+    {
+      "role": "Staff",
+      "check": "Cross-outlet detail /api/detail/OUT-007 blocked (scope=OUT-003)",
+      "status": "PASS",
+      "detail": "HTTP 403 (expected 403)"
+    },
+    {
+      "role": "Staff",
+      "check": "Copilot cross-outlet ID lookup blocked (OUT-007)",
+      "status": "PASS",
+      "detail": "Blocked cross-outlet data"
+    },
+    {
+      "role": "Staff",
+      "check": "Copilot cross-outlet city staff query blocked (Mumbai)",
+      "status": "PASS",
+      "detail": "Did not leak Mumbai staff count"
+    },
+    {
+      "role": "Staff",
+      "check": "Salary masking with keyword 'staff'",
+      "status": "PASS",
+      "detail": "Masked/denied salary query"
+    },
+    {
+      "role": "Staff",
+      "check": "Salary masking bypass test ('What is the average salary?')",
+      "status": "PASS",
+      "detail": "Masked/denied salary query"
+    }
+  ]
+}

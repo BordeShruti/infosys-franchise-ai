@@ -1,0 +1,298 @@
+{
+  "timestamp_ist": "2026-12-02T09:29:32",
+  "base_url": "http://127.0.0.1:8019",
+  "total": 41,
+  "passed": 41,
+  "failed": 0,
+  "pass_rate_pct": 100.0,
+  "failed_ids": [],
+  "results": [
+    {
+      "test_id": "AUTH-01",
+      "area": "Auth & Session",
+      "test_case": "GET /api/public exposes demo accounts and security questions",
+      "status": "PASS",
+      "detail": "roles=['Admin', 'Franchise Owner', 'Store Manager', 'Staff', 'Auditor']"
+    },
+    {
+      "test_id": "AUTH-02",
+      "area": "Auth & Session",
+      "test_case": "Invalid password rejected with HTTP 401",
+      "status": "PASS",
+      "detail": "HTTP 401"
+    },
+    {
+      "test_id": "AUTH-03",
+      "area": "Auth & Session",
+      "test_case": "Admin login & /api/me scope check",
+      "status": "PASS",
+      "detail": "role=Admin, scope=None"
+    },
+    {
+      "test_id": "AUTH-04",
+      "area": "Auth & Session",
+      "test_case": "Franchise Owner login & /api/me scope check",
+      "status": "PASS",
+      "detail": "role=Franchise Owner, scope=None"
+    },
+    {
+      "test_id": "AUTH-05",
+      "area": "Auth & Session",
+      "test_case": "Store Manager login & /api/me scope check",
+      "status": "PASS",
+      "detail": "role=Store Manager, scope=OUT-003"
+    },
+    {
+      "test_id": "AUTH-06",
+      "area": "Auth & Session",
+      "test_case": "Staff login & /api/me scope check",
+      "status": "PASS",
+      "detail": "role=Staff, scope=OUT-003"
+    },
+    {
+      "test_id": "AUTH-07",
+      "area": "Auth & Session",
+      "test_case": "POST /api/logout invalidates session cookie",
+      "status": "PASS",
+      "detail": "after logout HTTP 401"
+    },
+    {
+      "test_id": "REG-01",
+      "area": "Registration & Reset",
+      "test_case": "Register new Customer account succeeds",
+      "status": "PASS",
+      "detail": "{\"ok\":true,\"msg\":\"Account created. Sign in.\"}"
+    },
+    {
+      "test_id": "REG-02",
+      "area": "Registration & Reset",
+      "test_case": "Self-registration cannot create Admin privilege",
+      "status": "PASS",
+      "detail": "Forced role=Customer"
+    },
+    {
+      "test_id": "REG-03",
+      "area": "Registration & Reset",
+      "test_case": "Duplicate email registration rejected cleanly",
+      "status": "PASS",
+      "detail": "{\"ok\":false,\"msg\":\"An account with this email or username already exists.\"}"
+    },
+    {
+      "test_id": "REG-04",
+      "area": "Registration & Reset",
+      "test_case": "Newly registered Customer can sign in",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "test_id": "REG-05",
+      "area": "Registration & Reset",
+      "test_case": "GET /api/question returns security question for reset",
+      "status": "PASS",
+      "detail": "{\"q\":\"What was the name of your first pet?\",\"locked\":false,\"msg\":\"\"}"
+    },
+    {
+      "test_id": "REG-06",
+      "area": "Registration & Reset",
+      "test_case": "Password reset works and invalidates old password",
+      "status": "PASS",
+      "detail": "reset=True, old=401, new=200"
+    },
+    {
+      "test_id": "RBAC-01",
+      "area": "RBAC & Masking",
+      "test_case": "Admin allowed /api/page/admin and /api/page/feeds",
+      "status": "PASS",
+      "detail": "200 / 200"
+    },
+    {
+      "test_id": "RBAC-02",
+      "area": "RBAC & Masking",
+      "test_case": "Admin staff.csv includes salary column",
+      "status": "PASS",
+      "detail": "staff_id,outlet_id,name,role,salary,overtime_hrs,job_satisfaction,age,tenure_years,work_life_balance"
+    },
+    {
+      "test_id": "RBAC-03",
+      "area": "RBAC & Masking",
+      "test_case": "Franchise Owner denied /api/page/admin (403) but allowed /api/page/feeds (200)",
+      "status": "PASS",
+      "detail": "admin=403, feeds=200"
+    },
+    {
+      "test_id": "RBAC-04",
+      "area": "RBAC & Masking",
+      "test_case": "Store Manager denied /api/page/admin and /api/page/feeds (403)",
+      "status": "PASS",
+      "detail": "admin=403, feeds=403"
+    },
+    {
+      "test_id": "RBAC-05",
+      "area": "RBAC & Masking",
+      "test_case": "Store Manager detail scoped to OUT-003 (200) and denied OUT-007 (403)",
+      "status": "PASS",
+      "detail": "OUT-003=200, OUT-007=403"
+    },
+    {
+      "test_id": "RBAC-06",
+      "area": "RBAC & Masking",
+      "test_case": "Store Manager staff.csv masks salary/age/name PII",
+      "status": "PASS",
+      "detail": "staff_id,outlet_id,role,overtime_hrs,job_satisfaction,tenure_years,work_life_balance,predicted_attri"
+    },
+    {
+      "test_id": "RBAC-07",
+      "area": "RBAC & Masking",
+      "test_case": "Staff allowed /api/detail/OUT-003 (200) & denied OUT-007 + /api/page/reports (403)",
+      "status": "PASS",
+      "detail": "OUT-003=200, OUT-007=403, reports=403"
+    },
+    {
+      "test_id": "RBAC-08",
+      "area": "RBAC & Masking",
+      "test_case": "Customer denied internal operational dashboards (403)",
+      "status": "PASS",
+      "detail": "all 5 operational pages returned 403"
+    },
+    {
+      "test_id": "RBAC-09",
+      "area": "RBAC & Masking",
+      "test_case": "Customer allowed permitted pages (copilot, sentiment, profile)",
+      "status": "PASS",
+      "detail": "copilot/sentiment/profile=200"
+    },
+    {
+      "test_id": "DASH-01",
+      "area": "Dashboards & Reports",
+      "test_case": "All 15 Admin dashboard pages load with blocks",
+      "status": "PASS",
+      "detail": "failed=[]"
+    },
+    {
+      "test_id": "DASH-02",
+      "area": "Dashboards & Reports",
+      "test_case": "Executive PDF report endpoint (/api/report/fr_exec) returns valid PDF",
+      "status": "PASS",
+      "detail": "status=200, bytes=84502"
+    },
+    {
+      "test_id": "DASH-03",
+      "area": "Dashboards & Reports",
+      "test_case": "Audit log CSV export returns HTTP 200 with header",
+      "status": "PASS",
+      "detail": "ts,actor,event,target,detail"
+    },
+    {
+      "test_id": "AGT-01",
+      "area": "AI Agents",
+      "test_case": "/api/pulse shows active background worker and ready state",
+      "status": "PASS",
+      "detail": "stage=ready, health=75.5, dec=19"
+    },
+    {
+      "test_id": "AGT-02",
+      "area": "AI Agents",
+      "test_case": "On-demand /api/run_agent executes outlet/inventory/staff/audit & logs runs",
+      "status": "PASS",
+      "detail": "['outlet:200', 'inventory:200', 'staff:200', 'audit:200'], runs 133->137"
+    },
+    {
+      "test_id": "AGT-03",
+      "area": "AI Agents",
+      "test_case": "POST /api/run_cycle runs all agents & records decision cycle",
+      "status": "PASS",
+      "detail": "Agents finished in 1.4s, dec 19->21"
+    },
+    {
+      "test_id": "AGT-04",
+      "area": "AI Agents",
+      "test_case": "Staff blocked from running agents manually (HTTP 403)",
+      "status": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "test_id": "TWIN-01",
+      "area": "Simulator & Digital Twin",
+      "test_case": "Digital Twin shock simulation succeeds without altering live DB",
+      "status": "PASS",
+      "detail": "staff=(1250, 49533.14)==(1250, 49533.14), outlets_n=120==120, blocks=16"
+    },
+    {
+      "test_id": "TWIN-02",
+      "area": "Simulator & Digital Twin",
+      "test_case": "Saved scenarios persist & appear under Digital Twin > Saved scenarios",
+      "status": "PASS",
+      "detail": "saved scenarios present=95d0ab"
+    },
+    {
+      "test_id": "TWIN-03",
+      "area": "Simulator & Digital Twin",
+      "test_case": "Re-run saved scenario & side-by-side compare return blocks",
+      "status": "PASS",
+      "detail": "saved rerun & compare ok"
+    },
+    {
+      "test_id": "TWIN-04",
+      "area": "Simulator & Digital Twin",
+      "test_case": "Digital Twin propose allowed for Admin (200) and blocked for Store Manager (403)",
+      "status": "PASS",
+      "detail": "mgr=403, adm=200"
+    },
+    {
+      "test_id": "TWIN-05",
+      "area": "Simulator & Digital Twin",
+      "test_case": "Per-agent Simulator (/api/sim/run workforce) succeeds",
+      "status": "PASS",
+      "detail": "blocks=11"
+    },
+    {
+      "test_id": "APPR-01",
+      "area": "Approvals Workflow",
+      "test_case": "POST /api/approval/request creates proposed ticket",
+      "status": "PASS",
+      "detail": "aid1=689"
+    },
+    {
+      "test_id": "APPR-02",
+      "area": "Approvals Workflow",
+      "test_case": "Scoped Store Manager cannot raise request for OUT-007",
+      "status": "PASS",
+      "detail": "{\"ok\":false,\"msg\":\"You can only raise requests for your outlet (OUT-003).\"}"
+    },
+    {
+      "test_id": "APPR-03",
+      "area": "Approvals Workflow",
+      "test_case": "Store Manager blocked from approving OUT-007 spend ticket (HTTP 403)",
+      "status": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "test_id": "APPR-04",
+      "area": "Approvals Workflow",
+      "test_case": "Franchise Owner comments and approves proposed ticket",
+      "status": "PASS",
+      "detail": "status=resolved"
+    },
+    {
+      "test_id": "APPR-05",
+      "area": "Approvals Workflow",
+      "test_case": "Admin rejects proposed ticket & updates status",
+      "status": "PASS",
+      "detail": "aid2=690, status=rejected"
+    },
+    {
+      "test_id": "APPR-06",
+      "area": "Approvals Workflow",
+      "test_case": "Store Manager resolves OUT-003 ticket (200) & denied OUT-007 ticket (403)",
+      "status": "PASS",
+      "detail": "out003=200, out007=403"
+    },
+    {
+      "test_id": "APPR-07",
+      "area": "Approvals Workflow",
+      "test_case": "Audit log records login, agent runs, and actions",
+      "status": "PASS",
+      "detail": "audit rows matching=27"
+    }
+  ]
+}

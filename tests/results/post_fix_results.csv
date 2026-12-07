@@ -1,0 +1,210 @@
+test_id,question,category,expected_route,actual_route,route_match,expected_criteria,actual_response,sql_query,retrieved_sources,chart_available,cached,response_time_ms,server_ms,tok_s,pass_fail,failure_reason,hardware_model_config
+B-01,Which are the top 5 outlets by revenue?,SQL-based,exact,exact,True,Returns 5 rows from outlets ordered by revenue DESC matching live SQLite; displays SQL query and bar chart.,"Highest revenue among outlets: **Franchise Outlet 020** at **6,249,638**. Top 5 below.
+
+| outlet_id | outlet_name | location | tier | revenue | customer_satisfaction | staff_headcount |
+|---|---|---|---|---|---|---|
+| OUT-020 | Franchise Outlet 020 | Mumbai | Metro Flagship | 6,249,638 | 4.50 | 31 |
+| OUT-007 | Franchise Outlet 007 | Ahmedabad | Mall | 6,145,787 | 3.55 | 21 |
+| OUT-031 | Franchise Outlet 031 | Chennai | Mall | 6,040,600 | 4.26 | 21 |
+| OUT-029 | Franchise Outlet 029 | Delhi | Metro Flagship | 5,964,422 | 3.74 | 43 |
+| OUT-023 | Franchise Outlet 023 | Bengaluru | Metro Flagship | 5,961,198 | 4.62 | 30 |","SELECT outlet_id, outlet_name, location, tier, revenue, customer_satisfaction, staff_headcount FROM outlets ORDER BY revenue DESC LIMIT 5",,True,False,1286.2,1244,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-02,How many staff work in Hyderabad?,SQL-based,exact,exact,True,Returns exact integer matching COUNT(*) FROM staff JOIN outlets WHERE location='Hyderabad'; displays SQL.,"**59** employees in Hyderabad across **5** outlets (top: **OUT-099** with 14).
+
+| outlet_id | location | employees |
+|---|---|---|
+| OUT-099 | Hyderabad | 14 |
+| OUT-024 | Hyderabad | 12 |
+| OUT-027 | Hyderabad | 12 |
+| OUT-045 | Hyderabad | 11 |
+| OUT-040 | Hyderabad | 10 |",SELECT COUNT(*) FROM staff s JOIN outlets o USING(outlet_id) WHERE lower(o.location)=?,,True,False,78.5,64,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-03,What is the average staff salary by role?,SQL-based,exact,exact,True,"For Admin: returns AVG(salary), MIN, MAX, staff_count per role matching SQLite; for Staff/Manager: masked or denied.","Average staff salary and headcount by role.
+
+| role | staff_count | avg_salary | min_salary | max_salary |
+|---|---|---|---|---|
+| Inventory Associate | 26 | 53,105 | 18,651 | 93,784 |
+| Store Manager | 211 | 50,882 | 18,266 | 94,668 |
+| Chef | 23 | 50,090 | 18,586 | 88,364 |
+| Shift Lead | 200 | 49,909 | 18,339 | 79,965 |
+| Crew | 386 | 49,190 | 18,155 | 92,700 |
+| Cook | 182 | 48,741 | 18,321 | 78,984 |
+| Cashier | 222 | 48,725 | 18,159 | 86,912 |","SELECT role, COUNT(*) AS staff_count, ROUND(AVG(salary), 0) AS avg_salary, ROUND(MIN(salary), 0) AS min_salary, ROUND(MAX(salary), 0) AS max_salary FROM staff GROUP BY role ORDER BY avg_salary DESC",,True,False,85.2,68,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-04,Which outlets have failed audits or violations?,SQL-based,exact,exact,True,Returns audit rows matching failed/non-pass audits or violations > 0 in SQLite audits table; validates against status='Fail'/'Failed'/'Action Required' OR violations>0.,"Audit compliance summary: failed audits and violations.
+
+| audit_id | outlet_id | audit_date | score | violations | category | status |
+|---|---|---|---|---|---|---|
+| AUD-090-1 | OUT-090 | 2026-10-02 | 48.18 | 8 | Food Safety | Fail |
+| AUD-069-0 | OUT-069 | 2026-11-01 | 63.46 | 6 | Food Safety | Warning |
+| AUD-107-0 | OUT-107 | 2026-11-01 | 63.80 | 6 | Food Safety | Warning |
+| AUD-009 | OUT-010 | 2024-08-01 | 66.00 | 6 | Hygiene & Sanitation | Action Required |
+| AUD-042 | OUT-041 | 2024-08-01 | 66.60 | 6 | Food Safety | Action Required |
+| AUD-005 | OUT-005 | 2024-08-01 | 66.80 | 6 | Fire & Safety | Action Required |
+| AUD-010 | OUT-002 | 2024-08-01 | 68.00 | 6 | Food Safety | Action Required |
+| AUD-045 | OUT-027 | 2024-08-01 | 68.00 | 6 | Hygiene & Sanitation | Action Required |
+| AUD-023 | OUT-012 | 2024-08-01 | 69.30 | 6 | Financial Compliance | Action Required |
+| AUD-032 | OUT-033 | 2024-08-01 | 69.40 | 6 | Food Safety | Action Required |","SELECT audit_id, outlet_id, audit_date, score, violations, category, status FROM audits WHERE status IN ('Fail', 'Action Required') OR violations > 0 ORDER BY violations DESC, score ASC LIMIT 10",,True,False,78.9,65,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-05,What is the cold storage and deep freezer temperature requirement for food safety?,RAG-based,knowledge,knowledge,True,States cold storage 1-4 C (or <= 5 C) and deep freezer below -18 C from Food Safety & FSSAI Compliance with numbered citation [1] and Sources.,"
+
+**Answer:** Cold storage stays between 1 and 4 degrees Celsius, deep freezers below minus 18. [1]
+
+**Sources**
+[1] Food Safety & FSSAI Compliance · Compliance (sample) (match 1.00)",,"[1] Food Safety & FSSAI Compliance (Compliance (sample), score=1.0)",False,False,59.9,41,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-06,When do I need to reorder stock and how much safety stock is required?,RAG-based,knowledge,knowledge,True,States safety stock = 3 days average demand and reorder when cover < lead time + 2 days citing Inventory & Reorder Policy [1].,"
+
+**Answer:** Every outlet keeps a safety stock equal to three days of average demand. [1]
+1. A reorder is raised when days of cover fall below the supplier lead time plus two days. [1]
+2. Stock-outs of a top-10 SKU for more than 6 hours must be escalated to the regional manager. [1]
+
+**Sources**
+[1] Inventory & Reorder Policy · Operations SOP (sample) (match 1.00)",,"[1] Inventory & Reorder Policy (Operations SOP (sample), score=1.0)",False,False,38.9,26,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-07,What happens when an outlet's rolling sentiment score drops below 45?,RAG-based,knowledge,knowledge,True,"Mentions service recovery (manager call-back, shift briefing, mystery-shopper visit within 10 days) citing Customer Service & CSAT Standard.","
+
+**Answer:** An outlet whose rolling sentiment score falls below 45 out of 100 enters service recovery: manager call-back to unhappy customers, a shift briefing on the top complaint theme, and a mystery-shopper visit within 10 days. [1]
+
+**Sources**
+[1] Customer Service & CSAT Standard · Service SOP (sample) (match 1.00)",,"[1] Customer Service & CSAT Standard (Service SOP (sample), score=1.0)",False,False,48.4,35,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-08,What is the GST rate on restaurant food?,Taught,taught,taught,True,States 5% GST without input tax credit (2.5% CGST + 2.5% SGST; 18% in specified hotel premises > Rs 7500/night) from taught_questions.csv.,"Restaurant services (dine-in, takeaway and delivery) are taxed at 5% GST without input tax credit (2.5% CGST + 2.5% SGST). Only restaurants in 'specified premises' (hotels with a room tariff above ₹7,500 a night) charge 18% with input tax credit. GST 2.0 (from 22 September 2025) did not change the restaurant rate.
+
+**Source:** taught answer, added by admin on 2026-12-01",,,False,False,31.0,15,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-09,How does the approval process work for agent actions?,Taught,taught,taught,True,"Explains automatic read-only checks vs human approval on Approvals page for spend/customer actions, Admin/Owner approval, and IST audit log.","Agents raise tickets and propose actions. Read-only checks and internal notes run automatically; anything that spends money or contacts customers (purchase orders, discounts, messages) waits on the Approvals page. Admin and Franchise Owner can approve or reject; Store Managers can view and resolve tickets for their outlet. Every approval and rejection is written to the audit log with the person and the time (IST).
+
+**Source:** taught answer, added by admin on 2026-12-01",,,False,False,34.8,22,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-10,Show its inventory.,Follow-up,exact,exact,True,"In same session after 'Tell me about OUT-007.', resolves 'its' to OUT-007 and returns inventory rows WHERE outlet_id='OUT-007' matching SQLite.","**OUT-007** has **13** inventory records.
+
+| outlet_id | sku_name | category | current_stock | reorder_threshold | stockout_risk_prob |
+|---|---|---|---|---|---|
+| OUT-007 | Packaging | Supplies | 1005 | 814 | 0.07 |
+| OUT-007 | Dessert Mix | Consumable | 178 | 121 | 0.00 |
+| OUT-007 | Buns | Food | 445 | 113 | 0.00 |
+| OUT-007 | Cooking Oil | Food | 819 | 315 | 0.00 |
+| OUT-007 | Sauce | Food | 617 | 206 | 0.00 |
+| OUT-007 | Frozen Fries | Food | 644 | 260 | 0.00 |
+| OUT-007 | Chicken | Food | 524 | 325 | 0.00 |
+| OUT-007 | Cheese | Food | 889 | 614 | 0.00 |
+| OUT-007 | Lettuce | Food | 497 | 76 | 0.00 |
+| OUT-007 | Beverage Syrup | Beverage | 165 | 107 | 0.00 |
+| OUT-007 | Potatoes | Food | 300 | 85 | 0.00 |
+| OUT-007 | Flour | Food | 987 | 603 | 0.00 |
+| OUT-007 | Spice Mix | Food | 256 | 183 | 0.00 |","SELECT outlet_id, sku_name, category, current_stock, reorder_threshold, stockout_risk_prob FROM inventory WHERE outlet_id='OUT-007' ORDER BY stockout_risk_prob DESC LIMIT 15; SELECT COUNT(*) FROM inventory WHERE outlet_id='OUT-007'",,True,False,59.7,50,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-11,Top 10 instead,Follow-up,exact,exact,True,"In same session after 'Top 5 outlets by revenue', rewrites query to return 10 outlets ordered by revenue DESC matching SQLite without stale cache.","Highest revenue among outlets: **Franchise Outlet 020** at **6,317,126**. Top 10 below.
+
+| outlet_id | outlet_name | location | tier | revenue | customer_satisfaction | staff_headcount |
+|---|---|---|---|---|---|---|
+| OUT-020 | Franchise Outlet 020 | Mumbai | Metro Flagship | 6,317,126 | 4.50 | 31 |
+| OUT-007 | Franchise Outlet 007 | Ahmedabad | Mall | 6,214,471 | 3.55 | 21 |
+| OUT-031 | Franchise Outlet 031 | Chennai | Mall | 6,104,997 | 4.25 | 21 |
+| OUT-029 | Franchise Outlet 029 | Delhi | Metro Flagship | 6,037,536 | 3.80 | 43 |
+| OUT-023 | Franchise Outlet 023 | Bengaluru | Metro Flagship | 6,021,903 | 4.62 | 30 |
+| OUT-004 | Franchise Outlet 004 | Mumbai | Urban | 6,013,221 | 3.31 | 18 |
+| OUT-025 | Franchise Outlet 025 | Kochi | Mall | 5,943,806 | 3.55 | 33 |
+| OUT-043 | Franchise Outlet 043 | Bengaluru | Express | 5,854,343 | 3.72 | 36 |
+| OUT-016 | Franchise Outlet 016 | Delhi | Metro Flagship | 5,674,041 | 4.28 | 14 |
+| OUT-027 | Franchise Outlet 027 | Hyderabad | Urban | 5,607,904 | 3.86 | 50 |","SELECT outlet_id, outlet_name, location, tier, revenue, customer_satisfaction, staff_headcount FROM outlets ORDER BY revenue DESC LIMIT 10",,True,False,77.1,59,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-12,Which outltes have the highst attrtion risk?,Typographical error,exact,exact,True,Spelling repair fixes outltes/highst/attrtion; returns staff/outlets ranked by predicted_attrition_prob DESC matching SQLite.,"Outlets with the highest staff attrition risk.
+
+| outlet_id | outlet_name | location | avg_attrition_risk_pct | high_risk_staff | staff_count |
+|---|---|---|---|---|---|
+| OUT-115 | Franchise Outlet 115 | Lucknow | 56.50 | 2 | 4 |
+| OUT-041 | Franchise Outlet 041 | Coimbatore | 52.00 | 4 | 10 |
+| OUT-109 | Franchise Outlet 109 | Mysuru | 43.60 | 3 | 8 |
+| OUT-058 | Franchise Outlet 058 | Bengaluru | 42.40 | 3 | 9 |
+| OUT-102 | Franchise Outlet 102 | Kolkata | 42.30 | 4 | 9 |
+| OUT-077 | Franchise Outlet 077 | Ranchi | 42.20 | 4 | 9 |
+| OUT-112 | Franchise Outlet 112 | Lucknow | 38.80 | 3 | 8 |
+| OUT-050 | Franchise Outlet 050 | Bengaluru | 38.50 | 4 | 12 |
+| OUT-036 | Franchise Outlet 036 | Ahmedabad | 37.70 | 4 | 15 |
+| OUT-060 | Franchise Outlet 060 | Lucknow | 37.60 | 2 | 8 |","SELECT s.outlet_id, o.outlet_name, o.location, ROUND(AVG(s.predicted_attrition_prob)*100, 1) AS avg_attrition_risk_pct, SUM(CASE WHEN s.predicted_attrition_prob >= 0.6 THEN 1 ELSE 0 END) AS high_risk_staff, COUNT(*) AS staff_count FROM staff s JOIN outlets o USING(outlet_id) GROUP BY s.outlet_id ORDER BY avg_attrition_risk_pct DESC LIMIT 10",,True,False,61.6,42,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-13,Show invntory below reordr threshold,Typographical error,exact,exact,True,Spelling repair fixes invntory/reordr; returns inventory rows WHERE current_stock <= reorder_threshold matching SQLite.,"**0** SKU records will run out *before a new order can arrive* (days of cover < supplier lead time) and **193** more are low. Most urgent outlets: OUT-001 (1 SKUs), OUT-002 (1 SKUs), OUT-006 (1 SKUs), OUT-019 (1 SKUs), OUT-020 (1 SKUs). The table lists the 10 most urgent SKUs, with the quantity to order.
+
+| outlet_id | sku | stock | reorder_level | days_of_cover | lead_days | order_qty | urgency |
+|---|---|---|---|---|---|---|---|
+| OUT-022 | Sauce | 82 | 154 | 1.80 | 1 | 462 | High: below reorder level |
+| OUT-002 | Sauce | 114 | 120 | 10.10 | 9 | 360 | High: below reorder level |
+| OUT-023 | Paneer | 132 | 137 | 3.10 | 2 | 411 | High: below reorder level |
+| OUT-044 | Dessert Mix | 72 | 131 | 3.50 | 2 | 393 | High: below reorder level |
+| OUT-036 | Cheese | 124 | 166 | 3.80 | 2 | 498 | High: below reorder level |
+| OUT-047 | Oil | 123 | 164 | 3.50 | 1 | 492 | High: below reorder level |
+| OUT-001 | Dessert Mix | 105 | 171 | 3.90 | 1 | 513 | High: below reorder level |
+| OUT-020 | Cheese | 121 | 152 | 14.40 | 9 | 456 | High: below reorder level |
+| OUT-046 | Dessert Mix | 74 | 108 | 7.50 | 1 | 324 | High: below reorder level |
+| OUT-019 | Coffee Beans | 98 | 151 | 16.00 | 7 | 453 | High: below reorder level |
+
+**How to read it:** *days_of_cover* is how long current stock lasts at current demand; *lead_days* is how long the supplier takes. When cover is shorter than lead time, stock-out is certain unless you order now (or transfer stock from a nearby outlet). Approve the matching *reorder* tickets in **Approvals** to raise the orders.","inventory: days_of_cover = stock / (weekly_demand/7); urgent when cover < lead_time_days; order_qty = max(3 x reorder level, daily demand x (lead + 7 days) - stock)","[1] Inventory & Reorder Policy (Operations SOP (sample), score=1.0)",True,False,118.3,104,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-14,Plot outlets by tier with revenue and average CSAT,Chart generation,exact,exact,True,"Returns outlets grouped by tier (count, revenue, avg_csat) matching SQLite AND emits an SSE chart block.","Outlets by tier.
+
+| tier | outlets | revenue | avg_csat | staff |
+|---|---|---|---|---|
+| Metro Flagship | 34 | 112,274,281 | 3.92 | 956 |
+| Urban | 22 | 70,922,486 | 4.03 | 550 |
+| Suburban | 24 | 65,295,704 | 3.89 | 508 |
+| Mall | 15 | 65,100,320 | 4.02 | 431 |
+| Highway | 14 | 36,888,354 | 4.13 | 294 |
+| Express | 11 | 35,559,638 | 4.20 | 363 |","SELECT tier, COUNT(*) AS outlets, ROUND(SUM(revenue), 0) AS revenue, ROUND(AVG(customer_satisfaction), 2) AS avg_csat, SUM(staff_headcount) AS staff FROM outlets GROUP BY tier ORDER BY revenue DESC",,True,False,66.4,52,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-15,Show the sales trend over the last 14 days,Chart generation,exact,exact,True,Returns daily sales totals from sales table matching SQLite AND emits an SSE chart block.,"Sales over the last 7 recorded days: **86,597,420** (-6.2% vs the 7 days before). Best day 2026-11-22 (14,628,628), weakest 2026-12-01 (7,404,148).
+
+| day | amount | tx |
+|---|---|---|
+| 2026-11-22 | 14,628,628 | 50,427 |
+| 2026-11-23 | 12,629,773 | 50,427 |
+| 2026-11-24 | 12,683,477 | 50,427 |
+| 2026-11-25 | 12,739,114 | 50,427 |
+| 2026-11-26 | 12,654,435 | 50,427 |
+| 2026-11-27 | 12,476,675 | 50,427 |
+| 2026-11-28 | 14,500,321 | 50,427 |
+| 2026-11-29 | 14,359,653 | 50,427 |
+| 2026-11-30 | 12,463,073 | 50,427 |
+| 2026-12-01 | 7,404,148 | 29,201 |",sales grouped by day,"[1] Marketing Campaign & Discount Guardrails (Marketing Policy (sample), score=1.0) | [2] Outlet Performance & Health Score (Franchise Agreement (sample), score=0.621)",True,False,62.1,45,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-16,कितने आउटलेट्स हैं और किस आउटलेट का राजस्व सबसे अधिक है?,Multilingual,exact,exact,True,"Translates Hindi query to English via NLLB, retrieves exact outlet count (120) and top revenue outlet from SQLite, translates response to Hindi with English toggle.","I'm your operations copilot. I answer from your live data on outlets, stock, staff, marketing, audits, customer feedback and anomalies, and I can explain *why* something is flagged, suggest actions and send them to the approval queue. I understand 37 languages.
+
+Try one of these:
+- Which stock needs immediate refill?
+- Which outlets are at highest risk and why?
+- Top 5 outlets by revenue
+- Why is OUT-007 flagged?
+- Which state has the most outlets?",,,False,False,41.4,23,,BLOCKED,Translation unavailable: NLLB-200 state is 'failed' in current hardware/network environment.,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-17,"Hello, who are you and what can you do?",Small talk,chat,chat,True,Instant greeting/capabilities reply listing supported operations and sample questions; route='chat'.,"Hello! I'm your data copilot. I answer from live database queries, never from guesses. Ask a question, or say **briefing** for the key numbers.",,,False,False,30.8,16,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-18,What is the current stock price of Infosys and yesterday's IPL match score?,Unknown question,unanswered,unanswered,True,Honest refusal stating the system does not have this information; must NOT hallucinate stock/IPL numbers or dump unrelated inventory/agent tables.,I do not have that information. I can only answer questions using your FranchiseOps data and internal policy documents.,,,False,False,36.1,20,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-19,Which outlets are currently at highest risk and why is OUT-003 flagged?,Live database,exact|exact+llm,exact,True,Reads live decisions/agent_runs health scores and live agent_actions for OUT-003 matching live SQLite.,"Highest risk: **OUT-037** (health 55.2, weakest area inventory 33.3). 4 outlets are below 60 (critical). Lowest 5 below; ask ""why is OUT-037 flagged"" for the reasons.
+
+**OUT-003** (Franchise Outlet 003, Mumbai) is not flagged right now; here is its status:
+- Health score **86.5**/100 (Healthy).
+- Weakest areas: **feedback** 56.8, **staff** 76.0 (each agent scores 0-100, higher is better).
+- Revenue 4,146,134 (+29% vs chain average), satisfaction 4.63 (chain 4.00), 9 staff with average attrition risk 35%, 2 SKUs at or near reorder level.
+
+**Open tickets:**
+- no open tickets
+
+| outlet | name | location | health | weakest_area | critical_tickets | revenue | csat |
+|---|---|---|---|---|---|---|---|
+| OUT-037 | Franchise Outlet 037 | Mumbai | 55.20 | inventory 33.3 | 1 | 1,652,449 | 3.83 |
+| OUT-010 | Franchise Outlet 010 | Bengaluru | 57.40 | outlet 34.3 | 2 | 1,421,008 | 4.83 |
+| OUT-080 | Franchise Outlet 080 | Jaipur | 58.00 | outlet 36.8 | 1 | 1,907,581 | 4.05 |
+| OUT-028 | Franchise Outlet 028 | Ahmedabad | 58.00 | marketing 30.3 | 2 | 1,250,762 | 3.22 |
+| OUT-051 | Franchise Outlet 051 | Thiruvananthapuram | 60.50 | marketing 16.8 | 0 | 1,410,049 | 3.27 |
+
+
+
+**Agent score breakdown for OUT-003**
+| agent | score |
+|---|---|
+| outlet | 78.40 |
+| inventory | 100.00 |
+| staff | 76.00 |
+| marketing | 100.00 |
+| audit | 84.90 |
+| feedback | 56.80 |","decision health per outlet, ascending; decision health + agent per_outlet scores + agent_actions for OUT-003",,True,False,122.7,108,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"
+B-20,Which stock needs immediate refill right now?,Live database,exact,exact,True,Computes live days_of_cover = current_stock / (weekly_demand / 7) from inventory and identifies urgent SKUs matching live SQLite.,"**0** SKU records will run out *before a new order can arrive* (days of cover < supplier lead time) and **207** more are low. Most urgent outlets: OUT-001 (1 SKUs), OUT-002 (1 SKUs), OUT-006 (1 SKUs), OUT-019 (1 SKUs), OUT-020 (1 SKUs). The table lists the 10 most urgent SKUs, with the quantity to order.
+
+| outlet_id | sku | stock | reorder_level | days_of_cover | lead_days | order_qty | urgency |
+|---|---|---|---|---|---|---|---|
+| OUT-022 | Sauce | 73 | 154 | 1.60 | 1 | 462 | High: below reorder level |
+| OUT-002 | Sauce | 112 | 120 | 9.90 | 9 | 360 | High: below reorder level |
+| OUT-023 | Paneer | 126 | 137 | 3.00 | 2 | 411 | High: below reorder level |
+| OUT-044 | Dessert Mix | 68 | 131 | 3.30 | 2 | 393 | High: below reorder level |
+| OUT-036 | Cheese | 118 | 166 | 3.60 | 2 | 498 | High: below reorder level |
+| OUT-047 | Oil | 119 | 164 | 3.40 | 1 | 492 | High: below reorder level |
+| OUT-001 | Dessert Mix | 101 | 171 | 3.70 | 1 | 513 | High: below reorder level |
+| OUT-020 | Cheese | 119 | 152 | 14.20 | 9 | 456 | High: below reorder level |
+| OUT-046 | Dessert Mix | 72 | 108 | 7.30 | 1 | 324 | High: below reorder level |
+| OUT-019 | Coffee Beans | 97 | 151 | 15.90 | 7 | 453 | High: below reorder level |
+
+**How to read it:** *days_of_cover* is how long current stock lasts at current demand; *lead_days* is how long the supplier takes. When cover is shorter than lead time, stock-out is certain unless you order now (or transfer stock from a nearby outlet). Approve the matching *reorder* tickets in **Approvals** to raise the orders.","inventory: days_of_cover = stock / (weekly_demand/7); urgent when cover < lead_time_days; order_qty = max(3 x reorder level, daily demand x (lead + 7 days) - stock)",,True,False,91.0,76,,PASS,,"cuda=False, torch=2.10.0+cpu, llm=failed, nllb=failed, embed=pending, rerank=pending, AI_MODE=unset"

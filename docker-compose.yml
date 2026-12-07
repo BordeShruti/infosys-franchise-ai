@@ -1,0 +1,61 @@
+services:
+  franchiseops:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        TORCH_INDEX_URL: ${TORCH_INDEX_URL:-https://download.pytorch.org/whl/cpu}
+    container_name: franchiseops-ai
+    ports:
+      - "${HOST_PORT:-8000}:8000"
+    environment:
+      APP_KIND: ${APP_KIND:-Franchise}
+      APP_DATA_DIR: /data
+      PERSIST_DIR: /data
+      AI_MODE: ${AI_MODE:-auto}
+      DEMO_MODE: ${DEMO_MODE:-1}
+      ADMIN_EMAIL_ID: ${ADMIN_EMAIL_ID:-admin@infosys.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      INGEST_KEY: ${INGEST_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      NLLB_MODEL: ${NLLB_MODEL:-}
+      HF_TOKEN: ${HF_TOKEN:-}
+      PORT: "8000"
+      TZ: Asia/Kolkata
+      HF_HOME: /hf_cache
+      HF_HUB_CACHE: /hf_cache/hub
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
+      TRANSFORMERS_OFFLINE: ${TRANSFORMERS_OFFLINE:-0}
+      MPLCONFIGDIR: /tmp/matplotlib
+      NO_WORKER: ${NO_WORKER:-0}
+      LIVE_TICK_SEC: ${LIVE_TICK_SEC:-5}
+      LIVE_CYCLE_SEC: ${LIVE_CYCLE_SEC:-60}
+      FEED_SEC: ${FEED_SEC:-15}
+      DIGEST_EVERY_H: ${DIGEST_EVERY_H:-24}
+      IMPORT_VALIDATED_TAUGHT: ${IMPORT_VALIDATED_TAUGHT:-0}
+      PUBLIC_DOCS: ${PUBLIC_DOCS:-0}
+      AI_FULL_MIN_VRAM_GB: ${AI_FULL_MIN_VRAM_GB:-12.0}
+      AI_FULL_MIN_RAM_GB: ${AI_FULL_MIN_RAM_GB:-8.0}
+      AI_LITE_MIN_VRAM_GB: ${AI_LITE_MIN_VRAM_GB:-4.0}
+      AI_LITE_MIN_RAM_GB: ${AI_LITE_MIN_RAM_GB:-16.0}
+      AI_LITE_MIN_AVAIL_RAM_GB: ${AI_LITE_MIN_AVAIL_RAM_GB:-8.0}
+      LITE_LLM_MODEL: ${LITE_LLM_MODEL:-Qwen/Qwen2.5-1.5B-Instruct}
+      LITE_GGUF_REPO: ${LITE_GGUF_REPO:-Qwen/Qwen2.5-1.5B-Instruct-GGUF}
+      LITE_GGUF_FILE: ${LITE_GGUF_FILE:-qwen2.5-1.5b-instruct-q4_k_m.gguf}
+    volumes:
+      - app_data:/data
+      - hf_cache:/hf_cache
+    restart: unless-stopped
+    stop_grace_period: 20s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  app_data:
+  hf_cache:

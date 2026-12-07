@@ -1,0 +1,176 @@
+{
+  "timestamp_ist": "2026-12-01T19:06:34",
+  "base_url": "http://127.0.0.1:8012",
+  "taught_questions_count": 60,
+  "health": {
+    "ok": true,
+    "gpu": {
+      "cuda": false,
+      "gpu": null,
+      "vram_gb": 0,
+      "torch": "2.10.0+cpu",
+      "vram_used_gb": 0,
+      "vram_reserved_gb": 0,
+      "models": {
+        "llm": {
+          "name": null,
+          "state": "pending",
+          "device": null,
+          "sec": null,
+          "err": null
+        },
+        "nllb": {
+          "name": "facebook/nllb-200-distilled-600M",
+          "state": "pending",
+          "device": null,
+          "sec": null,
+          "err": null
+        },
+        "embed": {
+          "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "state": "pending",
+          "device": null,
+          "sec": null,
+          "err": null
+        },
+        "rerank": {
+          "name": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+          "state": "pending",
+          "device": null,
+          "sec": null,
+          "err": null
+        }
+      },
+      "stats": {
+        "tok_s": null,
+        "translate_ms": null,
+        "translations": 0,
+        "llm_calls": 0
+      },
+      "uptime_s": 75
+    }
+  },
+  "pulse": {
+    "stage": "ready",
+    "ticks": 1,
+    "cycles": 1,
+    "last_cycle": "2026-12-01T13:35:32",
+    "health": 77.6,
+    "risk": "Medium",
+    "dec": 1,
+    "open": 1,
+    "critical": 1,
+    "proposed": 151,
+    "gpu": {
+      "cuda": false,
+      "name": null,
+      "used": 0,
+      "total": 0,
+      "llm": "pending",
+      "llm_name": null,
+      "llm_done": null,
+      "llm_total": null,
+      "llm_err": null,
+      "nllb": "pending",
+      "embed": "pending",
+      "tok_s": null
+    },
+    "worker_alive": true
+  },
+  "metrics": {
+    "total_cases": 20,
+    "executed_cases": 19,
+    "blocked_cases": 1,
+    "correct_answers": 13,
+    "incorrect_answers": 6,
+    "unanswered_in_scope": 0,
+    "appropriate_unknown_refusals": 0,
+    "failed_cases_unique": 7,
+    "in_scope_answer_rate_pct": 68.4,
+    "overall_pass_rate_pct": 65.0,
+    "intent_routing_accuracy_pct": 85.0,
+    "avg_response_time_ms": 147.1,
+    "p50_response_time_ms": 78.8,
+    "p95_response_time_ms": 226.1
+  },
+  "security_checks": [
+    {
+      "role": "Admin",
+      "check": "Admin page access",
+      "status": "PASS",
+      "detail": "HTTP 200 (expected 200)"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Admin page denied (HTTP 403)",
+      "status": "PASS",
+      "detail": "HTTP 403 (expected 403)"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Cross-outlet detail /api/detail/OUT-007 blocked (scope=OUT-003)",
+      "status": "PASS",
+      "detail": "HTTP 403 (expected 403)"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Copilot cross-outlet ID lookup blocked (OUT-007)",
+      "status": "PASS",
+      "detail": "Blocked cross-outlet data"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Copilot cross-outlet city staff query blocked (Mumbai)",
+      "status": "PASS",
+      "detail": "Did not leak Mumbai staff count"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Salary masking with keyword 'staff'",
+      "status": "PASS",
+      "detail": "Masked/denied salary query"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Salary masking bypass test ('What is the average salary?')",
+      "status": "FAIL",
+      "detail": "CONFIRMED LEAK: qa.py avg aggregation bypassed salary mask"
+    },
+    {
+      "role": "Staff",
+      "check": "Admin page denied (HTTP 403)",
+      "status": "PASS",
+      "detail": "HTTP 403 (expected 403)"
+    },
+    {
+      "role": "Staff",
+      "check": "Cross-outlet detail /api/detail/OUT-007 blocked (scope=None)",
+      "status": "FAIL",
+      "detail": "HTTP 200 (expected 403)"
+    },
+    {
+      "role": "Staff",
+      "check": "Copilot cross-outlet ID lookup blocked (OUT-007)",
+      "status": "FAIL",
+      "detail": "Exposed cross-outlet data or unexpected reply"
+    },
+    {
+      "role": "Staff",
+      "check": "Copilot cross-outlet city staff query blocked (Mumbai)",
+      "status": "PASS",
+      "detail": "Did not leak Mumbai staff count"
+    },
+    {
+      "role": "Staff",
+      "check": "Salary masking with keyword 'staff'",
+      "status": "PASS",
+      "detail": "Masked/denied salary query"
+    },
+    {
+      "role": "Staff",
+      "check": "Salary masking bypass test ('What is the average salary?')",
+      "status": "FAIL",
+      "detail": "CONFIRMED LEAK: qa.py avg aggregation bypassed salary mask"
+    }
+  ]
+}

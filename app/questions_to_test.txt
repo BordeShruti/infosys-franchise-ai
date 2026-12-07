@@ -1,0 +1,65 @@
+--- Batch 1 (paste into Admin → Teach Copilot → Test them now) ---
+How do I reset my password if I forget it?
+Why is my account locked after wrong password attempts?
+What can each user role access in FranchiseOps AI?
+How do I add a new user or invite a team member?
+How do I change a user's role?
+How do I restrict a store manager to only one outlet?
+How do I deactivate an employee's login when they leave?
+Which PDF reports can I download from the Reports page?
+How do I upload sales or stock data from a CSV or Excel file?
+What is the Digital Twin and does it change live data?
+How does the approval process work for agent actions?
+How do I add my own document to the Copilot's knowledge base?
+How does the Copilot make sure its numbers are correct?
+Which languages does the Copilot understand?
+What do the red, amber and green colours on outlet health mean?
+Which FSSAI licence does a restaurant outlet need?
+How many Food Safety Supervisors does an outlet need under FoSTaC?
+What is the temperature danger zone for food?
+At what temperature should hot food be held for service?
+How should cooked food be cooled before refrigeration?
+What is the correct way to reheat food?
+What are the seven principles of HACCP?
+What is the difference between FIFO and FEFO?
+Do food handlers need a medical fitness certificate?
+What records should an outlet keep for a food safety inspection?
+
+--- Batch 2 (paste into Admin → Teach Copilot → Test them now) ---
+How should allergens be managed in the kitchen?
+What should staff do if they see a pest in the kitchen?
+What is the GST rate on restaurant food?
+When does a franchise outlet need GST registration?
+What is the GST composition scheme for restaurants?
+Who pays GST on Swiggy and Zomato orders?
+Is GST charged on franchise fees and royalty?
+Can a restaurant force customers to pay a service charge?
+How do I calculate the food cost percentage?
+What is prime cost and what should it be?
+How do I calculate the break-even point of an outlet?
+Do restaurants need to issue GST e-invoices?
+When is an employee eligible for gratuity?
+What are the ESI contribution rules?
+What are the PF contribution rules for staff?
+How much maternity leave are female employees entitled to?
+What is the overtime pay rate under the new labour codes?
+Do we need an Internal Committee under the POSH Act?
+Is an appointment letter mandatory for every employee?
+How should a new employee be onboarded at an outlet?
+What is the difference between a franchise fee and a royalty?
+What is an exclusive territory in a franchise agreement?
+Is there a franchise law in India like the US franchise disclosure document?
+What licences are needed to open a new food outlet in India?
+What should be on the daily outlet opening checklist?
+
+--- Batch 3 (paste into Admin → Teach Copilot → Test them now) ---
+What should be on the daily closing checklist?
+How should staff handle an angry customer complaint?
+What is Net Promoter Score and how is it calculated?
+What is inventory turnover and how is it calculated?
+What is economic order quantity and how is it calculated?
+What is ABC analysis in inventory management?
+What is inventory shrinkage and how can it be reduced?
+What should a store do during a power cut to keep food safe?
+How can I see the SQL query behind a Copilot answer?
+How should prepared food be labelled and stored in the fridge?

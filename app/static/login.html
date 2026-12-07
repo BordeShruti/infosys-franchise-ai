@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign in · FranchiseOps AI</title>
+
+    <link rel="stylesheet" href="/static/auth.css">
+    <script src="/static/auth.js" defer></script>
+</head>
+
+<body>
+
+    <main class="shell">
+
+        <!-- ================= BRAND PANEL ================= -->
+
+        <section class="brand-panel">
+
+            <div class="brand">
+                <span class="brand-icon">F</span>
+                FranchiseOps <b>AI</b>
+            </div>
+
+            <div class="brand-copy">
+
+                <span class="eyebrow">
+                    SMART FRANCHISE MANAGEMENT
+                </span>
+
+                <h1>
+                    One workspace.<br>
+                    <span>Smarter operations.</span>
+                </h1>
+
+                <p>
+                    Sign in to securely manage your franchise
+                    operations and AI-powered insights.
+                </p>
+
+            </div>
+
+            <div class="brand-foot">
+                Secure access · Intelligent operations · Real-time insights
+            </div>
+
+        </section>
+
+
+        <!-- ================= AUTHENTICATION PANEL ================= -->
+
+        <section class="form-panel">
+
+            <div class="mobile-brand">
+                FranchiseOps <b>AI</b>
+            </div>
+
+            <div class="form-wrap">
+
+                <!-- ================= AUTHENTICATION FORMS ================= -->
+
+                <div id="auth-forms">
+
+                    <!-- SIGN IN / SIGN UP TABS -->
+
+                    <div class="tabs">
+
+                        <button
+                            class="tab active"
+                            id="login-tab"
+                            type="button"
+                            onclick="showForm('login')"
+                        >
+                            Sign in
+                        </button>
+
+                        <button
+                            class="tab"
+                            id="signup-tab"
+                            type="button"
+                            onclick="showForm('signup')"
+                        >
+                            Create account
+                        </button>
+
+                    </div>
+
+
+                    <!-- ================= LOGIN FORM ================= -->
+
+                    <form id="login-form" onsubmit="login(event)">
+
+                        <h2>Welcome back</h2>
+
+                        <p class="muted">
+                            Enter your details to access your account.
+                        </p>
+
+                        <label for="login-email">
+                            Email address or username
+                        </label>
+
+                        <input
+                            id="login-email"
+                            type="text"
+                            placeholder="Enter your email or username"
+                            autocomplete="username"
+                            required
+                        >
+
+                        <label for="login-password">
+                            Password
+                        </label>
+
+                        <input
+                            id="login-password"
+                            type="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button class="primary" type="submit">
+                            Sign in <span>→</span>
+                        </button>
+
+                        <button
+                            class="text-button"
+                            type="button"
+                            onclick="showForm('forgot')"
+                        >
+                            Forgot password?
+                        </button>
+
+                    </form>
+
+
+                    <!-- ================= SIGNUP FORM ================= -->
+
+                    <form id="signup-form" onsubmit="signup(event)">
+
+                        <h2>Create your account</h2>
+
+                        <p class="muted">
+                            Register to get started with FranchiseOps AI.
+                        </p>
+
+                        <label for="signup-username">
+                            Username
+                        </label>
+
+                        <input
+                            id="signup-username"
+                            type="text"
+                            minlength="3"
+                            maxlength="40"
+                            placeholder="Your name"
+                            autocomplete="name"
+                            required
+                        >
+
+                        <label for="signup-email">
+                            Email address
+                        </label>
+
+                        <input
+                            id="signup-email"
+                            type="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                        <div class="role-note" style="margin:12px 0 18px;padding:12px 14px;border-radius:10px;background:#f1f5f9;color:#475569;font-size:13px;line-height:1.5;">New accounts are created with <strong>Staff</strong> access. An administrator can assign a different role after reviewing the account.</div>
+
+                        <label for="signup-password">
+                            Password
+                        </label>
+
+                        <input
+                            id="signup-password"
+                            type="password"
+                            minlength="8"
+                            maxlength="72"
+                            placeholder="Create a strong password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <small>
+                            Use uppercase, lowercase, number and
+                            special character. No spaces.
+                        </small>
+
+                        <label for="signup-confirm-password">
+                            Confirm Password
+                        </label>
+
+                        <input
+                            id="signup-confirm-password"
+                            type="password"
+                            minlength="8"
+                            maxlength="72"
+                            placeholder="Re-enter your password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <!-- PASSWORD RECOVERY DETAILS -->
+
+                        <div class="recovery-section">
+
+                            <h3>Password Recovery Details</h3>
+
+                            <p class="muted">
+                                These details can help verify your
+                                identity during account recovery.
+                            </p>
+
+                            <label for="signup-security-question">
+                                Security Question
+                            </label>
+
+                            <select
+                                id="signup-security-question"
+                                required
+                            >
+
+                                <option value="">
+                                    Select a security question
+                                </option>
+
+                                <option value="What is your favourite teacher's name?">
+                                    What is your favourite teacher's name?
+                                </option>
+
+                                <option value="What is the name of your first school?">
+                                    What is the name of your first school?
+                                </option>
+
+                                <option value="What is your childhood nickname?">
+                                    What is your childhood nickname?
+                                </option>
+
+                                <option value="What is the name of your favourite childhood friend?">
+                                    What is the name of your favourite childhood friend?
+                                </option>
+
+                                <option value="What was your first pet's name?">
+                                    What was your first pet's name?
+                                </option>
+
+                            </select>
+
+                            <label for="signup-security-answer">
+                                Security Answer
+                            </label>
+
+                            <input
+                                id="signup-security-answer"
+                                type="password"
+                                minlength="2"
+                                maxlength="100"
+                                placeholder="Enter your security answer"
+                                autocomplete="off"
+                                required
+                            >
+
+                            <small>
+                                Remember your answer. You may need
+                                it to recover your account.
+                            </small>
+
+                        </div>
+
+                        <button class="primary" type="submit">
+                            Create account <span>→</span>
+                        </button>
+
+                        <button
+                            class="text-button"
+                            type="button"
+                            onclick="showForm('login')"
+                        >
+                            Already have an account? Sign in
+                        </button>
+
+                    </form>
+
+
+                    <!-- ================= FORGOT PASSWORD ================= -->
+
+                    <form id="forgot-form" onsubmit="forgot(event)">
+
+                        <h2>Recover your account</h2>
+
+                        <p class="muted">
+                            Choose how you want to recover your account.
+                        </p>
+
+                        <label for="forgot-email">
+                            Email address
+                        </label>
+
+                        <input
+                            id="forgot-email"
+                            type="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                        <div class="recovery-options">
+
+
+                                <button
+        class="recovery-option"
+        type="button"
+        onclick="recoverViaSecurity()"
+    >
+
+        <span class="recovery-icon">🔐</span>
+
+        <span>
+            <strong>Via Security Question</strong>
+
+            <small>
+                Verify your identity using
+                your security question.
+            </small>
+        </span>
+
+        <span class="option-arrow">→</span>
+
+    </button>
+
+
+                            <button
+                                class="recovery-option"
+                                type="submit"
+                            >
+
+                                <span class="recovery-icon">✉️</span>
+
+                                <span>
+                                    <strong>Via Email OTP</strong>
+
+                                    <small>
+                                        Receive a 6-digit verification
+                                        code in your email.
+                                    </small>
+                                </span>
+
+                                <span class="option-arrow">→</span>
+
+                            </button>
+
+                        </div>
+
+                        <button
+                            class="text-button"
+                            type="button"
+                            onclick="showForm('login')"
+                        >
+                            Back to sign in
+                        </button>
+
+                    </form>
+
+
+                    <!-- ================= SECURITY QUESTION RECOVERY ================= -->
+
+                    <form
+                        id="security-recovery-form"
+                        onsubmit="verifySecurityAnswer(event)"
+                    >
+
+                        <h2>Verify your identity</h2>
+
+                        <p class="muted">
+                            Answer the security question you selected
+                            during signup.
+                        </p>
+
+                        <label for="security-recovery-email">
+                            Email address
+                        </label>
+
+                        <input
+                            id="security-recovery-email"
+                            type="email"
+                            readonly
+                            required
+                        >
+
+                        <div id="security-question-area">
+
+                            <label>Security question</label>
+
+                            <div class="security-question-box">
+                                <span id="display-security-question">
+                                    Loading your security question...
+                                </span>
+                            </div>
+
+                            <label for="recovery-security-answer">
+                                Security answer
+                            </label>
+
+                            <input
+                                id="recovery-security-answer"
+                                type="password"
+                                placeholder="Enter your answer"
+                                minlength="2"
+                                maxlength="100"
+                                autocomplete="off"
+                                required
+                            >
+
+                            <button class="primary" type="submit">
+                                Verify Answer <span>→</span>
+                            </button>
+
+                        </div>
+
+                        <button
+                            class="text-button"
+                            type="button"
+                            onclick="showForm('forgot')"
+                        >
+                            Back to recovery options
+                        </button>
+
+                    </form>
+
+
+<!-- ================= RESET PASSWORD ================= -->
+
+<form
+    id="reset-form"
+    onsubmit="resetPassword(event)"
+>
+
+    <h2>Reset your password</h2>
+
+    <p class="muted">
+        Choose a new password for your account.
+    </p>
+
+    <label for="reset-email">
+        Recovery email address
+    </label>
+
+    <input
+        type="email"
+        id="reset-email"
+        readonly
+        required
+    >
+
+    <label for="reset-password">
+        New password
+    </label>
+
+    <input
+        type="password"
+        id="reset-password"
+        placeholder="Enter a new password"
+        minlength="8"
+        autocomplete="new-password"
+        required
+    >
+
+    <label for="reset-confirm-password">
+        Confirm new password
+    </label>
+
+    <input
+        type="password"
+        id="reset-confirm-password"
+        placeholder="Re-enter your new password"
+        minlength="8"
+        autocomplete="new-password"
+        required
+    >
+
+    <button class="primary" type="submit">
+        Update Password <span>→</span>
+    </button>
+
+    <!-- BACK TO SIGN IN -->
+
+    <button
+        type="button"
+        class="back-to-login"
+        onclick="showForm('login')"
+    >
+        ← Back to Sign In
+    </button>
+
+</form>
+
+                    <!-- ================= EMAIL OTP VERIFICATION ================= -->
+
+                    <form
+                        id="otp-verification-form"
+                        onsubmit="verifyOTP(event)"
+                    >
+
+                        <h2>Verify your email</h2>
+
+                        <p class="muted">
+                            Enter the 6-digit OTP sent to your registered email.
+                        </p>
+
+                        <p id="otp-sent-to">
+                            OTP sent to your email address.
+                        </p>
+
+                        <label for="verification-otp">
+                            Enter OTP
+                        </label>
+
+                        <input
+                            type="text"
+                            id="verification-otp"
+                            maxlength="6"
+                            minlength="6"
+                            placeholder="Enter 6-digit OTP"
+                            required
+                        >
+
+                        <p id="otp-attempt-count">
+                            Attempts remaining: 5/5
+                        </p>
+
+                        <button type="submit" class="primary">
+                            Verify OTP
+                        </button>
+
+                        <button
+                            type="button"
+                            id="resend-otp-button"
+                            onclick="resendOTP()"
+                        >
+                            Resend OTP
+                        </button>
+
+                    </form>
+
+                </div>
+                <!-- END AUTHENTICATION FORMS -->
+
+
+                <!-- ================= MESSAGE DISPLAY ================= -->
+
+                <div
+                    id="message"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- ================= TERMS ================= -->
+
+                <p class="terms">
+                    By continuing, you agree to our
+                    Terms of Service and Privacy Policy.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</body>
+
+</html>

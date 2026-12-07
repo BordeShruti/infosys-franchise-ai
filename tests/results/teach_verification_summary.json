@@ -1,0 +1,12 @@
+{
+  "pre_import_count": 60,
+  "pre_import_unique": 60,
+  "import_msg_1": "173 question(s) taught. 233 taught in total.",
+  "post_import_count": 233,
+  "admin_ui_counter_ok": true,
+  "expected_total": 233,
+  "total_checks": 48,
+  "passed_checks": 48,
+  "failed_checks": [],
+  "pass_rate_pct": 100.0
+}

@@ -1,0 +1,32 @@
+# Core web & API stack (pinned to verified Milestone-4 runtime versions)
+fastapi==0.143.0
+uvicorn[standard]==0.54.0
+starlette==1.7.0
+pydantic==2.13.4
+python-multipart==0.0.6
+httpx==0.28.1
+requests==2.32.5
+PyJWT==2.8.0
+
+# Data, analytics & reporting
+pandas==2.3.3
+numpy==2.4.6
+scipy==1.17.0
+scikit-learn==1.8.0
+matplotlib==3.11.0
+reportlab==5.0.0
+openpyxl==3.1.5
+pypdf==6.7.0
+
+# AI, NLP & vector search (torch installed in Dockerfile per CPU/GPU TORCH_INDEX_URL)
+torch>=2.10.0,<2.11
+transformers==5.1.0
+sentence-transformers==5.2.2
+huggingface-hub==1.4.1
+accelerate>=1.0.0
+langdetect==1.0.9
+langgraph==1.0.8
+
+# Optional quantized LITE mode loaders (uncomment / install for LITE GPU 4-bit or CPU GGUF):
+# bitsandbytes>=0.45.0    # Quantized 4-bit CUDA inference for LITE GPU hosts
+# llama-cpp-python>=0.3.2 # Quantized GGUF inference for >=16 GB RAM CPU or GPU hosts

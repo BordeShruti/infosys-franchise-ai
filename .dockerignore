@@ -1,0 +1,29 @@
+# Exclude runtime artifacts, databases, secrets, caches and test screenshots from Docker context
+.git
+.gitignore
+.env
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+franchise_database (2).db
+__pycache__/
+*.py[cod]
+*.log
+app/runtime_data/
+app/.jwt_secret
+app/.admin_initial
+app/inbox/
+app/inbox_done/
+tests/results/screenshots/
+tests/results/*_results.csv
+tests/results/*_summary.json
+tests/results/*_report.md
+tests/results/*.json
+*.gguf
+*.safetensors
+*.bin
+.pytest_cache/
+.vscode/
+.idea/

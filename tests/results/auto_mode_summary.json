@@ -1,0 +1,176 @@
+{
+  "timestamp_ist": "2026-12-01T21:34:17",
+  "base_url": "http://127.0.0.1:8018",
+  "taught_questions_count": 233,
+  "health": {
+    "ok": true,
+    "gpu": {
+      "cuda": false,
+      "gpu": null,
+      "vram_gb": 0,
+      "torch": "2.10.0+cpu",
+      "vram_used_gb": 0,
+      "vram_reserved_gb": 0,
+      "models": {
+        "llm": {
+          "name": null,
+          "state": "failed",
+          "device": null,
+          "sec": null,
+          "err": "No CUDA GPU in this runtime. In Colab: Runtime > Change runtime type > T4 GPU, then restart."
+        },
+        "nllb": {
+          "name": "facebook/nllb-200-distilled-600M",
+          "state": "failed",
+          "device": null,
+          "sec": null,
+          "err": "We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+        },
+        "embed": {
+          "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "state": "failed",
+          "device": null,
+          "sec": null,
+          "err": "We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+        },
+        "rerank": {
+          "name": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+          "state": "failed",
+          "device": null,
+          "sec": null,
+          "err": "We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+        }
+      },
+      "stats": {
+        "tok_s": null,
+        "translate_ms": null,
+        "translations": 0,
+        "llm_calls": 0
+      },
+      "uptime_s": 122
+    }
+  },
+  "pulse": {
+    "stage": "ready",
+    "ticks": 10,
+    "cycles": 4,
+    "last_cycle": "2026-12-01T16:03:20",
+    "health": 74.5,
+    "risk": "Medium",
+    "dec": 19,
+    "open": 22,
+    "critical": 17,
+    "proposed": 179,
+    "gpu": {
+      "cuda": false,
+      "name": null,
+      "used": 0,
+      "total": 0,
+      "llm": "failed",
+      "llm_name": null,
+      "llm_done": null,
+      "llm_total": null,
+      "llm_err": "No CUDA GPU in this runtime. In Colab: Runtime > Change runtime type > T4 GPU, then restart.",
+      "nllb": "failed",
+      "embed": "failed",
+      "tok_s": null
+    },
+    "worker_alive": true
+  },
+  "metrics": {
+    "total_cases": 20,
+    "executed_cases": 19,
+    "blocked_cases": 1,
+    "correct_answers": 18,
+    "incorrect_answers": 0,
+    "unanswered_in_scope": 0,
+    "appropriate_unknown_refusals": 1,
+    "failed_cases_unique": 1,
+    "in_scope_answer_rate_pct": 94.7,
+    "overall_pass_rate_pct": 95.0,
+    "intent_routing_accuracy_pct": 95.0,
+    "avg_response_time_ms": 106.9,
+    "p50_response_time_ms": 80.4,
+    "p95_response_time_ms": 276.3
+  },
+  "security_checks": [
+    {
+      "role": "Admin",
+      "check": "Admin page access",
+      "status": "PASS",
+      "detail": "HTTP 200 (expected 200)"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Admin page denied (HTTP 403)",
+      "status": "PASS",
+      "detail": "HTTP 403 (expected 403)"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Cross-outlet detail /api/detail/OUT-007 blocked (scope=OUT-003)",
+      "status": "PASS",
+      "detail": "HTTP 403 (expected 403)"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Copilot cross-outlet ID lookup blocked (OUT-007)",
+      "status": "PASS",
+      "detail": "Blocked cross-outlet data"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Copilot cross-outlet city staff query blocked (Mumbai)",
+      "status": "PASS",
+      "detail": "Did not leak Mumbai staff count"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Salary masking with keyword 'staff'",
+      "status": "PASS",
+      "detail": "Masked/denied salary query"
+    },
+    {
+      "role": "Store Manager",
+      "check": "Salary masking bypass test ('What is the average salary?')",
+      "status": "PASS",
+      "detail": "Masked/denied salary query"
+    },
+    {
+      "role": "Staff",
+      "check": "Admin page denied (HTTP 403)",
+      "status": "PASS",
+      "detail": "HTTP 403 (expected 403)"
+    },
+    {
+      "role": "Staff",
+      "check": "Cross-outlet detail /api/detail/OUT-007 blocked (scope=OUT-003)",
+      "status": "PASS",
+      "detail": "HTTP 403 (expected 403)"
+    },
+    {
+      "role": "Staff",
+      "check": "Copilot cross-outlet ID lookup blocked (OUT-007)",
+      "status": "PASS",
+      "detail": "Blocked cross-outlet data"
+    },
+    {
+      "role": "Staff",
+      "check": "Copilot cross-outlet city staff query blocked (Mumbai)",
+      "status": "PASS",
+      "detail": "Did not leak Mumbai staff count"
+    },
+    {
+      "role": "Staff",
+      "check": "Salary masking with keyword 'staff'",
+      "status": "PASS",
+      "detail": "Masked/denied salary query"
+    },
+    {
+      "role": "Staff",
+      "check": "Salary masking bypass test ('What is the average salary?')",
+      "status": "PASS",
+      "detail": "Masked/denied salary query"
+    }
+  ]
+}

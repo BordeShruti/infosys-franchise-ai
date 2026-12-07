@@ -1,0 +1,202 @@
+[
+  {
+    "scenario": "nvidia-t4-15gb",
+    "cuda": true,
+    "vram_gb": 15.0,
+    "ram_total_gb": 32.0,
+    "ram_avail_gb": 24.0,
+    "requested": "auto",
+    "effective": "full",
+    "reason": "AUTO selected FULL: CUDA GPU Tesla T4 (15.0 GB VRAM), 32.0 GB RAM."
+  },
+  {
+    "scenario": "nvidia-t4-15gb",
+    "cuda": true,
+    "vram_gb": 15.0,
+    "ram_total_gb": 32.0,
+    "ram_avail_gb": 24.0,
+    "requested": "full",
+    "effective": "full",
+    "reason": null
+  },
+  {
+    "scenario": "nvidia-t4-15gb",
+    "cuda": true,
+    "vram_gb": 15.0,
+    "ram_total_gb": 32.0,
+    "ram_avail_gb": 24.0,
+    "requested": "lite",
+    "effective": "lite",
+    "reason": null
+  },
+  {
+    "scenario": "nvidia-t4-15gb",
+    "cuda": true,
+    "vram_gb": 15.0,
+    "ram_total_gb": 32.0,
+    "ram_avail_gb": 24.0,
+    "requested": "off",
+    "effective": "off",
+    "reason": "Explicit AI_MODE=off; AI models disabled (0 downloads)."
+  },
+  {
+    "scenario": "gpu-8gb",
+    "cuda": true,
+    "vram_gb": 8.0,
+    "ram_total_gb": 16.0,
+    "ram_avail_gb": 12.0,
+    "requested": "auto",
+    "effective": "lite",
+    "reason": "AUTO selected LITE: low-VRAM GPU Tesla T4 (8.0 GB); below FULL GPU/VRAM requirement."
+  },
+  {
+    "scenario": "gpu-8gb",
+    "cuda": true,
+    "vram_gb": 8.0,
+    "ram_total_gb": 16.0,
+    "ram_avail_gb": 12.0,
+    "requested": "full",
+    "effective": "lite",
+    "reason": "FULL -> LITE fallback: Tesla T4 (8.0 GB VRAM, 16.0 GB RAM) below FULL minimum (12.0 GB VRAM, 8.0 GB RAM)."
+  },
+  {
+    "scenario": "gpu-8gb",
+    "cuda": true,
+    "vram_gb": 8.0,
+    "ram_total_gb": 16.0,
+    "ram_avail_gb": 12.0,
+    "requested": "lite",
+    "effective": "lite",
+    "reason": null
+  },
+  {
+    "scenario": "gpu-8gb",
+    "cuda": true,
+    "vram_gb": 8.0,
+    "ram_total_gb": 16.0,
+    "ram_avail_gb": 12.0,
+    "requested": "off",
+    "effective": "off",
+    "reason": "Explicit AI_MODE=off; AI models disabled (0 downloads)."
+  },
+  {
+    "scenario": "gpu-4gb",
+    "cuda": true,
+    "vram_gb": 4.0,
+    "ram_total_gb": 8.0,
+    "ram_avail_gb": 6.0,
+    "requested": "auto",
+    "effective": "lite",
+    "reason": "AUTO selected LITE: low-VRAM GPU Tesla T4 (4.0 GB); below FULL GPU/VRAM requirement."
+  },
+  {
+    "scenario": "gpu-4gb",
+    "cuda": true,
+    "vram_gb": 4.0,
+    "ram_total_gb": 8.0,
+    "ram_avail_gb": 6.0,
+    "requested": "full",
+    "effective": "lite",
+    "reason": "FULL -> LITE fallback: Tesla T4 (4.0 GB VRAM, 8.0 GB RAM) below FULL minimum (12.0 GB VRAM, 8.0 GB RAM)."
+  },
+  {
+    "scenario": "gpu-4gb",
+    "cuda": true,
+    "vram_gb": 4.0,
+    "ram_total_gb": 8.0,
+    "ram_avail_gb": 6.0,
+    "requested": "lite",
+    "effective": "lite",
+    "reason": null
+  },
+  {
+    "scenario": "gpu-4gb",
+    "cuda": true,
+    "vram_gb": 4.0,
+    "ram_total_gb": 8.0,
+    "ram_avail_gb": 6.0,
+    "requested": "off",
+    "effective": "off",
+    "reason": "Explicit AI_MODE=off; AI models disabled (0 downloads)."
+  },
+  {
+    "scenario": "cpu-16gb",
+    "cuda": false,
+    "vram_gb": 0.0,
+    "ram_total_gb": 16.0,
+    "ram_avail_gb": 10.0,
+    "requested": "auto",
+    "effective": "lite",
+    "reason": "AUTO selected LITE: CPU 16.0 GB RAM (10.0 GB free); below FULL GPU/VRAM requirement."
+  },
+  {
+    "scenario": "cpu-16gb",
+    "cuda": false,
+    "vram_gb": 0.0,
+    "ram_total_gb": 16.0,
+    "ram_avail_gb": 10.0,
+    "requested": "full",
+    "effective": "lite",
+    "reason": "FULL -> LITE fallback: CPU (0.0 GB VRAM, 16.0 GB RAM) below FULL minimum (12.0 GB VRAM, 8.0 GB RAM)."
+  },
+  {
+    "scenario": "cpu-16gb",
+    "cuda": false,
+    "vram_gb": 0.0,
+    "ram_total_gb": 16.0,
+    "ram_avail_gb": 10.0,
+    "requested": "lite",
+    "effective": "lite",
+    "reason": null
+  },
+  {
+    "scenario": "cpu-16gb",
+    "cuda": false,
+    "vram_gb": 0.0,
+    "ram_total_gb": 16.0,
+    "ram_avail_gb": 10.0,
+    "requested": "off",
+    "effective": "off",
+    "reason": "Explicit AI_MODE=off; AI models disabled (0 downloads)."
+  },
+  {
+    "scenario": "cpu-low-3.5gb",
+    "cuda": false,
+    "vram_gb": 0.0,
+    "ram_total_gb": 3.49,
+    "ram_avail_gb": 2.69,
+    "requested": "auto",
+    "effective": "off",
+    "reason": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (16.0 GB total / 8.0 GB free)."
+  },
+  {
+    "scenario": "cpu-low-3.5gb",
+    "cuda": false,
+    "vram_gb": 0.0,
+    "ram_total_gb": 3.49,
+    "ram_avail_gb": 2.69,
+    "requested": "full",
+    "effective": "off",
+    "reason": "FULL -> LITE -> OFF fallback: CPU (0.0 GB VRAM, 3.49 GB RAM) insufficient for FULL or LITE execution."
+  },
+  {
+    "scenario": "cpu-low-3.5gb",
+    "cuda": false,
+    "vram_gb": 0.0,
+    "ram_total_gb": 3.49,
+    "ram_avail_gb": 2.69,
+    "requested": "lite",
+    "effective": "off",
+    "reason": "LITE -> OFF fallback: CPU (3.49 GB RAM / 2.69 GB free) below LITE minimum (16.0 GB total / 8.0 GB free)."
+  },
+  {
+    "scenario": "cpu-low-3.5gb",
+    "cuda": false,
+    "vram_gb": 0.0,
+    "ram_total_gb": 3.49,
+    "ram_avail_gb": 2.69,
+    "requested": "off",
+    "effective": "off",
+    "reason": "Explicit AI_MODE=off; AI models disabled (0 downloads)."
+  }
+]

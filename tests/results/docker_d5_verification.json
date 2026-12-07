@@ -1,0 +1,103 @@
+{
+  "healthy_after_recreate_s": 0.3,
+  "health_auto": {
+    "ok": true,
+    "requested_mode": "auto",
+    "effective_mode": "off",
+    "fallback_reason": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (6.0 GB total / 3.5 GB free).",
+    "gpu": {
+      "cuda": false,
+      "gpu": null,
+      "vram_gb": 0,
+      "torch": "2.10.0+cpu",
+      "ram_total_gb": 3.49,
+      "ram_avail_gb": 2.69,
+      "hardware_tier": "cpu-low",
+      "llama_cpp": false,
+      "ai_mode": "off",
+      "requested_mode": "auto",
+      "effective_mode": "off",
+      "fallback_reason": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (6.0 GB total / 3.5 GB free).",
+      "vram_used_gb": 0,
+      "vram_reserved_gb": 0,
+      "models": {
+        "llm": {
+          "name": null,
+          "state": "off",
+          "device": null,
+          "sec": 0.0,
+          "err": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (6.0 GB total / 3.5 GB free)."
+        },
+        "nllb": {
+          "name": "facebook/nllb-200-distilled-600M",
+          "state": "off",
+          "device": null,
+          "sec": 0.0,
+          "err": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (6.0 GB total / 3.5 GB free)."
+        },
+        "embed": {
+          "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "state": "off",
+          "device": null,
+          "sec": 0.0,
+          "err": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (6.0 GB total / 3.5 GB free)."
+        },
+        "rerank": {
+          "name": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+          "state": "off",
+          "device": null,
+          "sec": 0.0,
+          "err": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (6.0 GB total / 3.5 GB free)."
+        }
+      },
+      "stats": {
+        "tok_s": null,
+        "translate_ms": null,
+        "translations": 0,
+        "llm_calls": 0
+      },
+      "uptime_s": 25
+    }
+  },
+  "hf_cache_files": "",
+  "system_check_ai_rows": [
+    {
+      "check": "AI Hardware Mode (requested -> effective)",
+      "status": "OK",
+      "detail": "requested=auto -> effective=off · tier=cpu-low"
+    },
+    {
+      "check": "Hardware Resources (RAM / GPU / VRAM)",
+      "status": "OK",
+      "detail": "GPU=None (CPU), VRAM=0 GB, RAM=3.49 GB (2.69 GB free)"
+    },
+    {
+      "check": "AI Mode Fallback Reason",
+      "status": "Warning",
+      "detail": "AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (6.0 GB total / 3.5 GB free)."
+    },
+    {
+      "check": "LLM",
+      "status": "Warning",
+      "detail": "off on - (effective_mode=off) AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (6.0 GB total / 3.5 GB free)."
+    },
+    {
+      "check": "Translation (NLLB)",
+      "status": "Warning",
+      "detail": "off on - (effective_mode=off) AUTO selected OFF: no CUDA GPU and 3.49 GB RAM (2.69 GB free) below LITE minimum (6.0 GB total / 3.5 GB free)."
+    }
+  ],
+  "graceful_stop": {
+    "stop_sec": 9.08,
+    "inspect": "status=exited exit_code=0 oom=false finished=2026-12-02T11:46:35.08347368Z"
+  },
+  "restart_healthy_s": 11.31,
+  "regression": {
+    "exit_code": 0,
+    "total": 32,
+    "passed": 32,
+    "failed": 0
+  },
+  "docker_ps": "NAME              IMAGE                      COMMAND            SERVICE        CREATED              STATUS                    PORTS\nfranchiseops-ai   milestone-4-franchiseops   \"/entrypoint.sh\"   franchiseops   About a minute ago   Up 32 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp",
+  "docker_stats": "CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS\na7e24d55d218   franchiseops-ai   0.17%     524.7MiB / 3.489GiB   14.68%    36.3kB / 16kB   5.5MB / 8.97MB   62"
+}
