@@ -564,41 +564,11 @@ docker compose exec app nvidia-smi
 
 ## 🖼️ Application Screenshots
 
-Add your actual Milestone 4 screenshots inside the `screenshots/` directory.
+![Copilot Insights 1](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Images/1%20%282%29.png)
 
-### 1. Docker Deployment
+![Copilot Insights 2](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Images/1%20%281%29.png)
 
-
-
-### 2. System Health Check
-
-
-
-### 3. GPU & Models
-
-
-
-### 4. AI Copilot – Business Insights
-
-
-
-### 5. RAG-Based Answers
-
-
-
-### 6. Teach Copilot – 331 Questions
-
-
-
-### 7. Copilot Evaluation
-
-
-
-### 8. Agent Simulation
-
-
-
-*Replace these example image paths with the actual filenames in your repository.*
+![Copilot Insights 3](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Images/1%20%283%29.png)
 
 ---
 
