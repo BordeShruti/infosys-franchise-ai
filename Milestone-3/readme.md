@@ -176,8 +176,10 @@ Milestone 3 aims to deliver an enhanced FranchiseOps AI platform with an expande
 | **Nuthi Sathwika** | RAG integration,Agents simulator|
 | **Pullaiahgari Lahari** | taught questions for AI Copilot  |
 | **Shruthi Borde** |project integration ,git|
-|**Paramashivam**|- |
+
+**Mentor:** Mohamed Sipli M
 ---
+
 
 <div align="center">
 
