@@ -17,9 +17,7 @@ FranchiseOps AI is a web-based franchise operations and decision-support platfor
 - [Multi-Agent Intelligence](#multi-agent-intelligence)
 - [AI Copilot](#ai-copilot)
 - [Digital Twin and Scenario Lab](#digital-twin-and-scenario-lab)
-- [Application Architecture](#application-architecture)
 - [Technology Stack](#technology-stack)
-- [Repository Layout](#repository-layout)
 - [Getting Started with Google Colab](#getting-started-with-google-colab)
 - [Running the Application with Docker](#running-the-application-with-docker)
 - [Hardware and Model Availability](#hardware-and-model-availability)
@@ -29,8 +27,6 @@ FranchiseOps AI is a web-based franchise operations and decision-support platfor
 - [Python Packages](#python-packages)
 - [Project Deliverables](#project-deliverables)
 - [Team and Mentor](#team-and-mentor)
-- [Development Challenges](#development-challenges)
-- [Known Constraints and Planned Improvements](#known-constraints-and-planned-improvements)
 - [License](#license)
 
 ---
@@ -663,14 +659,14 @@ Save every final screenshot under the repository-root `screenshots/` directory. 
 
 **Evidence status:** The filenames below are an evidence checklist, not a claim that screenshots are already committed. Add the actual images before evaluation; otherwise GitHub will display missing-image placeholders.
 
-### 15.1 Authentication and access control
+### Authentication and access control
 
 <table>
-  <tr><td width="48%"><img src="https://github.com/user-attachments/assets/d1cefd95-3f89-4a14-8952-5d57773f50a2" alt="01 — Login" width="420" loading="lazy"></td><td><strong>01 — Login</strong><br>Shows the sign-in page and the entry point for authenticated, role-based access. Use a demo account and conceal passwords.</td></tr>
+  <tr><td width="48%"><img src="https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/1%20(22).png" alt="01 — Login" width="420" loading="lazy"></td><td><strong>01 — Login</strong><br>Shows the sign-in page and the entry point for authenticated, role-based access. Use a demo account and conceal passwords.</td></tr>
   <tr><td width="48%"><img src="https://github.com/user-attachments/assets/2dbddae7-38d8-4998-bc08-8218cf4c7e79" alt="02 — Registration" width="420" loading="lazy"></td><td><strong>02 — Registration</strong><br>Shows self-registration and the restricted default role behaviour. Do not expose real personal details.</td></tr>
-  <tr><td width="48%"><img src="https://github.com/user-attachments/assets/a4fd8d6c-af7d-47e3-8cd1-0092ca22f645" alt="03 — User profile" width="420" loading="lazy"></td><td><strong>03 — User profile</strong><br>Shows the signed-in user's profile and permitted account details.</td></tr>
-  <tr><td width="48%"><img src="https://github.com/user-attachments/assets/f86da4b0-58e2-47dd-bd8a-600e3be1ba25" alt="04 — Forbidden action (HTTP 403)" width="420" loading="lazy"></td><td><strong>04 — Forbidden action (HTTP 403)</strong><br>Shows a lower-privileged role attempting a protected operation and being denied by the backend.</td></tr>
-</table>
+  <tr><td width="48%"><img src="https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/1%20(1).jpeg" alt="04 — Forgot password" width="420" loading="lazy"></td><td><strong>04 — Forgot password</strong><br>Allows users to securely reset their password by entering their registered email address and following the password recovery instructions.</td></tr>
+    <tr><td width="48%"><img src="https://github.com/user-attachments/assets/a4fd8d6c-af7d-47e3-8cd1-0092ca22f645" alt="03 — User profile" width="420" loading="lazy"></td><td><strong>03 — User profile</strong><br>Shows the signed-in user's profile and permitted account details.</td></tr>
+  
 
 ### 15.2 Home dashboard and every main menu page
 
@@ -693,17 +689,6 @@ Save every final screenshot under the repository-root `screenshots/` directory. 
   <tr><td width="48%"><img src="https://github.com/user-attachments/assets/b6183831-0fdc-4c36-8053-ac6060857bf8" alt="19 — Admin" width="420" loading="lazy"></td><td><strong>19 — Admin</strong><br>Shows the administrator area and its runtime, access, knowledge and governance tabs.</td></tr>
 </table>
 
-### 15.3 Agent executions and simulator results
-
-Capture at least one completed run/result for **each of the eight agents**. Capture the six simulator tabs separately; Digest and Anomaly do not have dedicated simulator tabs in the current build (see [Digital Twin and simulators](#6-digital-twin-and-simulators)).
-
-<table>
-  <tr><td width="48%"><img src="https://github.com/user-attachments/assets/63a81822-0a56-4145-9d1e-f840dbe92369" alt="20 — Workforce simulator" width="420" loading="lazy"></td><td><strong>20 — Workforce simulator</strong><br>Shows absence/overtime/temp-cover scenario and workforce impact outputs.</td></tr>
-  <tr><td width="48%"><img src="https://github.com/user-attachments/assets/f616c176-7e09-4af7-a8fb-17f291685d22" alt="21 — Outlet P&amp;L simulator" width="420" loading="lazy"></td><td><strong>21 — Outlet P&amp;L simulator</strong><br>Shows demand, price and cost assumptions and simulated outlet profit/margin outcomes.</td></tr>
-  <tr><td width="48%"><img src="https://github.com/user-attachments/assets/c6850b43-7c62-44bf-877b-4567c94f09c7" alt="22 — Marketing budget simulator" width="420" loading="lazy"></td><td><strong>22 — Marketing budget simulator</strong><br>Shows diminishing-return settings and channel allocation/conversion results.</td></tr>
-  <tr><td width="48%"><img src="https://github.com/user-attachments/assets/9539b4bc-600a-4854-968e-1238899dd6b8" alt="23 — Reviews and rating simulator" width="420" loading="lazy"></td><td><strong>23 — Reviews and rating simulator</strong><br>Shows negative-review assumptions and projected rating/CSAT/recovery effects.</td></tr>
-  <tr><td width="48%"><img src="https://github.com/user-attachments/assets/9277a06d-6282-44e6-b680-960634bf8b3f" alt="24 — Audit readiness simulator" width="420" loading="lazy"></td><td><strong>24 — Audit readiness simulator</strong><br>Shows inspection-risk assumptions, expected fines and remediation estimates.</td></tr>
-</table>
 ---
 
 
