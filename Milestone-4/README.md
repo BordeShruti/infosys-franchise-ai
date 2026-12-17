@@ -634,10 +634,10 @@ Ensure `.gitignore` and `.dockerignore` exclude sensitive and unnecessary files.
 
 | Team Member | Role / Focus | Contribution |
 |---|---|---|
-| **Aadi Akshay** | RAG Sources, Docker Deployment & Documentation | Organized RAG source coverage, implemented Docker packaging, CUDA/GPU deployment, persistent storage, Admin safeguards and deployment documentation. |
+| **Shruti Borde** | RAG Sources, Docker Deployment & Documentation | Organized RAG source coverage, implemented Docker packaging, CUDA/GPU deployment, persistent storage, Admin safeguards and deployment documentation. |
 | **Pullaiahgari Lahari** | AI Copilot | Worked on AI Copilot tuning, response optimization and answer behaviour. |
 | **Palak** | Copilot Teaching, Domain Q&A, UI Enhancement & Presentation | Prepared and taught 200+ previously unanswered domain-specific questions, contributed to UI enhancements and presentation. |
-| **Shruti** | Agent Simulation & Integration | Improved agent simulations and integrated Milestone 2 work into the combined application. |
+| **Aadi Akshay** | Agent Simulation & Integration | Improved agent simulations and integrated Milestone 2 work into the combined application. |
 
 ### 🎓 Project Mentor
 
