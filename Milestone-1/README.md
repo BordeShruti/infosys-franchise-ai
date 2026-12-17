@@ -145,5 +145,14 @@ Open the local URL displayed in your terminal.
 - Streamlit web application development
 - Basic application security practices
 
+---
+
+## Project Credits
+
+**Developed by:** Shruti Borde
+
+**Mentor:** Mohamed Sipli M
+
+**Program:** Infosys Springboard Internship 7.0 – Batch 4
 
 ⭐ If you find this project useful, consider starring the repository!
