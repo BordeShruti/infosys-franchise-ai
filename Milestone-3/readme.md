@@ -124,21 +124,22 @@ Milestone3/
 
 ## 8. Application Screenshots
 
-### 8.1 Login Page
+## Simulator
 
-![Login Page](screenshots/login.jpeg)
+![Simulator 1](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Images/Screenshot%202026-12-17%20154216.png)
 
-### 8.2 Dashboard
 
-![Dashboard](screenshots/dashboard.jpeg)
+## Rag
 
-### 8.3 AI Copilot
+![Simulator 2](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Images/1%20%281%29.jpg)
 
-![AI Copilot](screenshots/ai_copilot.jpeg)
+##Rag
 
-### 8.4 Copilot Response
+![Simulator 3](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Images/1%20%285%29.png)
 
-![Copilot Response](screenshots/copilot_response.jpeg)
+##Teach copliot
+
+![Simulator 4](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Images/1%20%284%29.png)
 
 ## 9. Milestone 3 Deliverables
 
