@@ -225,45 +225,6 @@ The application is organised into a web/API layer, background processing, AI ser
 6. The Copilot routes questions to the appropriate evidence path and prepares a response.
 7. Relevant actions, approvals, and account activity are recorded for traceability.
 
-### Architecture diagram
-
-```mermaid
-flowchart TD
-    U[Users and Role-Based Access] --> WEB[Web Dashboard]
-    WEB --> API[FastAPI Application]
-    API --> AUTH[Authentication and RBAC]
-    API --> DB[(SQLite Database)]
-    API --> COP[AI Copilot]
-    API --> SIM[Digital Twin Simulators]
-    API --> FEED[Data Feed Center]
-
-    WORKER[Background Worker] --> PLAN[LangGraph Planner]
-    API --> PLAN
-    PLAN --> AGENTS[Eight Specialist Agents]
-    AGENTS --> ENGINE[Intelligence Engine]
-    ENGINE --> POLICY[Policy and Action Governance]
-    POLICY --> APPROVAL[Approval Workflow]
-    APPROVAL --> AUDIT[Audit History]
-    ENGINE --> DB
-
-    COP --> ROUTER[Question Routing]
-    ROUTER --> SQL[Read-Only SQL]
-    ROUTER --> RAG[Hybrid Knowledge Retrieval]
-    ROUTER --> FINDINGS[Agent Findings]
-    ROUTER --> TAUGHT[Administrator-Taught Answers]
-    SQL --> RESPONSE[Evidence-Based Response]
-    RAG --> RESPONSE
-    FINDINGS --> RESPONSE
-    TAUGHT --> RESPONSE
-
-    FEED --> VALIDATE[Validation and Ingestion]
-    VALIDATE --> DB
-    SIM --> SNAPSHOT[Private Scenario Snapshot]
-    SNAPSHOT --> RESULTS[Scenario Results]
-
-    MODEL[Qwen, NLLB, Embeddings and Reranker] -.-> COP
-    DB --> API
-```
 
 ### AI and model services
 
