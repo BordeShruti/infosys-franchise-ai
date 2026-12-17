@@ -37,25 +37,32 @@ A secure, user-friendly authentication web application built using Python and St
 ## 📸 Project Screenshots
 
 ### 1. Login Page
-![Login Page](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone1/images/Login%20Page.png)
+
+![Login Page](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone-1/images/Login%20Page.png)
 
 ### 2. Account Creation
-![Account Create](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone1/images/Account%20Create.png)
+
+![Account Create](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone-1/images/Account%20Create.png)
 
 ### 3. Password Recovery
-![Password Recovery](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone1/images/Reset%20Password%20-Via%20security%20code%20and%20otp.png)
+
+![Password Recovery](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone-1/images/Reset%20Password%20-Via%20security%20code%20and%20otp.png)
 
 ### 4. Security Code Verification
-![Security Code Verification](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone1/images/Verify%20OTP%20%28security%20code%29.png)
+
+![Security Code Verification](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone-1/images/Verify%20OTP%20%28security%20code%29.png)
 
 ### 5. Email OTP Verification
-![Email OTP Verification](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone1/images/Verify%20Email%20%28OTP%29.png)
+
+![Email OTP Verification](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone-1/images/Verify%20Email%20%28OTP%29.png)
 
 ### 6. OTP Email
-![OTP on Email](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone1/images/OTP%20on%20email.png)
+
+![OTP on Email](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone-1/images/OTP%20on%20email.png)
 
 ### 7. Reset Password
-![Reset Password](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone1/images/Reset%20Password.png)
+
+![Reset Password](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Milestone-1/images/Reset%20Password.png)
 
 
 
