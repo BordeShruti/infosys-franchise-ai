@@ -602,6 +602,7 @@ The project is developed collaboratively by a four-member team.
 | Sujal | AI Copilot & Backend | SQL query patterns, question handling and RBAC integration |
 
 
+**Mentor:** Mohamed Sipli M
 
 ---
 
