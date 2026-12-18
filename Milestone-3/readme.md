@@ -135,11 +135,14 @@ Milestone3/
 
 ## Rag
 
-![Simulator 3](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/Knowledge_base.jpg)
+![Copilot Insights 1](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/Knowledge_base.jpg)
 
-## Teach copliot
+## Rag
+![Copilot Insights 2](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/Copilot_Insights.png)
 
-![Simulator 4](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/Teach_copilot.png)
+## Teach Copilot
+
+![Copilot Insights 3](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/Teach_Copilot60.jpg)
 
 ## 9. Milestone 3 Deliverables
 
