@@ -131,15 +131,15 @@ Milestone3/
 
 ## Rag
 
-![Simulator 2](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Images/1%20%281%29.jpg)
+![Simulator 2](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/Rag.png)
 
 ## Rag
 
-![Simulator 3](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Images/1%20%285%29.png)
+![Simulator 3](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/Knowledge_base.jpg)
 
 ## Teach copliot
 
-![Simulator 4](https://raw.githubusercontent.com/BordeShruti/infosys-franchise-ai/main/Images/1%20%284%29.png)
+![Simulator 4](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/Teach_copilot.png)
 
 ## 9. Milestone 3 Deliverables
 
