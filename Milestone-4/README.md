@@ -564,11 +564,11 @@ docker compose exec app nvidia-smi
 
 ## 🖼️ Application Screenshots
 
-![Copilot Insights 1](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/Knowledge_base.jpg)
+![Copilot Insights 1](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/GPU_%26_model.png)
 
-![Copilot Insights 2](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/Copilot_Insights.png)
+![Copilot Insights 2](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/AI_Copilot.png)
 
-![Copilot Insights 3](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/Teach_Copilot60.jpg)
+![Copilot Insights 3](https://github.com/BordeShruti/infosys-franchise-ai/blob/main/Images/Teach_copilot.png)
 
 ---
 
